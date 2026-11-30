@@ -87,11 +87,47 @@
   "description": "연말정산 맞벌이 카드 몰아주기, 월세 vs 전세대출 손익분기, 퇴직금·실업급여·연차수당 통합 계산기"
 }
 </script>
-	
-<script src="https://ads-partners.coupang.com/g.js"></script>
-<script>
-	new PartnersCoupang.G({"id":1060895,"template":"carousel","trackingCode":"AF2826483","width":"680","height":"140","tsource":""});
-</script>
+
+<!-- 구글 애드센스 코드는 여기에 삽입 (예: <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX" crossorigin="anonymous"></script>) -->
+
+<script src="https://cdn.tailwindcss.com"></script>
+<style type="text/tailwindcss">
+  @layer components {
+    .lbl { @apply block text-sm font-semibold text-slate-700 mb-1; }
+    .inp { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500; }
+    .card { @apply rounded-2xl bg-white border border-slate-200 shadow-sm p-4; }
+    .btn { @apply inline-flex items-center justify-center rounded-xl px-4 py-3 text-base font-bold transition active:scale-[0.98]; }
+    .btn-primary { @apply bg-indigo-600 text-white hover:bg-indigo-700; }
+    .btn-sub { @apply bg-slate-100 text-slate-700 hover:bg-slate-200; }
+    .sec-title { @apply text-lg font-extrabold text-slate-900; }
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
+  .tab-on { background:#4f46e5; color:#fff; box-shadow:0 2px 8px rgba(79,70,229,.35); }
+  .tab-off { background:#fff; color:#475569; border:1px solid #e2e8f0; }
+  .bar-track { background:#f1f5f9; border-radius:9999px; height:22px; overflow:hidden; }
+  .bar-fill { height:100%; border-radius:9999px; transition:width .5s ease; min-width:2px; }
+  .ad-slot { margin:12px 0; text-align:center; }
+</style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+<header class="bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
+  <div class="max-w-2xl mx-auto px-4 pt-6 pb-5">
+    <p class="text-xs font-semibold opacity-80">직장인 · 맞벌이 · 자취생 필수</p>
+    <h1 class="text-2xl font-extrabold leading-tight mt-1">2026 머니 계산기 통합 웹앱</h1>
+    <p class="text-sm opacity-90 mt-2">연말정산 카드 황금비율 · 월세 vs 전세대출 · 퇴직금+실업급여+연차수당을 한 곳에서 계산하세요.</p>
+  </div>
+</header>
+
+<nav class="sticky top-0 z-30 bg-slate-50/95 backdrop-blur border-b border-slate-200" aria-label="계산기 선택">
+  <div class="max-w-2xl mx-auto px-3 py-2 grid grid-cols-3 gap-2" role="tablist">
+    <button type="button" role="tab" id="tabbtn1" data-tab="1" class="tab-on rounded-xl px-2 py-2 text-xs sm:text-sm font-bold leading-tight">💳 연말정산<br>카드 황금비율</button>
+    <button type="button" role="tab" id="tabbtn2" data-tab="2" class="tab-off rounded-xl px-2 py-2 text-xs sm:text-sm font-bold leading-tight">🏠 월세 vs<br>전세대출</button>
+    <button type="button" role="tab" id="tabbtn3" data-tab="3" class="tab-off rounded-xl px-2 py-2 text-xs sm:text-sm font-bold leading-tight">🧾 퇴직금·실업급여<br>·연차수당</button>
+  </div>
+</nav>
 
 <main class="max-w-2xl mx-auto px-4 py-4">
 
