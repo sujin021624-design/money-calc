@@ -1,105 +1,20 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8" />
-<style>
-  *, ::before, ::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e2e8f0; }
-  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background-color: #f8fafc; color: #0f172a; line-height: 1.5; -webkit-font-smoothing: antialiased; }
-  main, .max-w-2xl { max-width: 42rem; margin-left: auto; margin-right: auto; padding: 2rem 1rem 4rem; }
-  h1 { font-size: 1.75rem; font-weight: 800; line-height: 1.25; margin: 0.5rem 0; letter-spacing: -0.025em; }
-  h2 { font-size: 1.25rem; font-weight: 800; line-height: 1.35; margin: 0 0 0.35rem; }
-  h3 { font-size: 1.05rem; font-weight: 800; margin: 0 0 0.5rem; }
-  p { margin: 0; }
-  .bg-white { background-color: #ffffff; }
-  .bg-slate-50 { background-color: #f8fafc; }
-  .bg-slate-100 { background-color: #f1f5f9; }
-  .bg-indigo-50 { background-color: #eef2ff; }
-  .bg-indigo-100 { background-color: #e0e7ff; }
-  .bg-indigo-600 { background-color: #4f46e5; color: #ffffff; }
-  .text-white { color: #ffffff; }
-  .text-slate-500 { color: #64748b; }
-  .text-slate-600 { color: #475569; }
-  .text-slate-700 { color: #334155; }
-  .text-slate-900 { color: #0f172a; }
-  .text-indigo-700 { color: #4338ca; }
-  .font-bold { font-weight: 700; }
-  .font-extrabold { font-weight: 800; }
-  .font-semibold { font-weight: 600; }
-  .text-xs { font-size: 0.75rem; }
-  .text-sm { font-size: 0.875rem; }
-  .text-base { font-size: 1rem; }
-  .rounded-md { border-radius: 0.375rem; }
-  .rounded-xl { border-radius: 0.75rem; }
-  .rounded-2xl { border-radius: 1rem; }
-  .border { border-width: 1px; }
-  .border-slate-200 { border-color: #e2e8f0; }
-  .border-slate-300 { border-color: #cbd5e1; }
-  .p-3 { padding: 0.75rem; }
-  .p-4 { padding: 1rem; }
-  .p-5 { padding: 1.25rem; }
-  .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
-  .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
-  .px-4 { padding-left: 1rem; padding-right: 1rem; }
-  .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
-  .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
-  .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
-  .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
-  .mb-1 { margin-bottom: 0.25rem; }
-  .mb-1\.5 { margin-bottom: 0.375rem; }
-  .mb-2 { margin-bottom: 0.5rem; }
-  .mb-3 { margin-bottom: 0.75rem; }
-  .mb-4 { margin-bottom: 1rem; }
-  .mb-5 { margin-bottom: 1.25rem; }
-  .mb-6 { margin-bottom: 1.5rem; }
-  .mt-1 { margin-top: 0.25rem; }
-  .mt-1\.5 { margin-top: 0.375rem; }
-  .mt-2 { margin-top: 0.5rem; }
-  .mt-4 { margin-top: 1rem; }
-  .mt-5 { margin-top: 1.25rem; }
-  .mt-8 { margin-top: 2rem; }
-  .pt-3 { padding-top: 0.75rem; }
-  .pt-4 { padding-top: 1rem; }
-  .shadow-sm { box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05); }
-  .grid { display: grid; }
-  .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-  @media (min-width: 640px) { .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .sm\:p-6 { padding: 1.5rem; } }
-  .gap-1\.5 { gap: 0.375rem; }
-  .gap-2 { gap: 0.5rem; }
-  .gap-3 { gap: 0.75rem; }
-  .gap-4 { gap: 1rem; }
-  .flex { display: flex; }
-  .flex-1 { flex: 1 1 0%; }
-  .items-center { align-items: center; }
-  .justify-center { justify-content: center; }
-  .inline-block { display: inline-block; }
-  .block { display: block; }
-  .hidden { display: none !important; }
-  .w-full { width: 100%; }
-  .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
-  .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; border-color: #f1f5f9; }
-  input[type="text"], input[type="number"], input[type="date"], select { width: 100%; border: 1px solid #cbd5e1; border-radius: 0.75rem; padding: 0.625rem 0.875rem; font-size: 0.875rem; font-weight: 600; background: #fff; color: #0f172a; outline: none; }
-  input:focus, select:focus { border-color: #4f46e5; }
-  button { cursor: pointer; font-family: inherit; }
-  .fixed { position: fixed; }
-  .inset-0 { inset: 0; }
-  .z-50 { z-index: 50; }
-  .leading-relaxed { line-height: 1.625; }
-</style>
-
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2026 머니 계산기 | 연말정산 맞벌이 카드 황금비율·월세 vs 전세대출·퇴직금 실업급여 계산기</title>
 <meta name="description" content="2026 연말정산 맞벌이 카드 몰아주기 황금비율, 월세 vs 전세대출 손익분기 금리, 퇴직금·실업급여·연차수당 합산 계산기를 한 곳에서. 회원가입 없이 무료로 바로 계산하세요.">
 <meta name="keywords" content="연말정산 계산기, 맞벌이 카드 몰아주기, 신용카드 소득공제, 월세 전세대출 비교, 퇴직금 계산기, 실업급여 계산기, 미사용 연차수당, 2026">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#4f46e5">
-<link rel="canonical" href="https://money.pick-lab.workers.dev/">
+<link rel="canonical" href="https://YOUR-ID.github.io/YOUR-REPO/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="2026 머니 계산기">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="2026 직장인·맞벌이·자취생 필수 머니 계산기">
 <meta property="og:description" content="연말정산 카드 황금비율 · 월세 vs 전세대출 손익분기 · 퇴직금+실업급여+연차수당 합산을 무료로 계산하세요.">
-<meta property="og:url" content="https://money.pick-lab.workers.dev/">
+<meta property="og:url" content="https://YOUR-ID.github.io/YOUR-REPO/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="2026 직장인·맞벌이·자취생 필수 머니 계산기">
 <meta name="twitter:description" content="연말정산 카드 황금비율 · 월세 vs 전세대출 · 퇴직금·실업급여 통합 계산기">
@@ -173,46 +88,36 @@
 }
 </script>
 
-<!-- 구글 애드센스 코드는 여기에 삽입 (예: <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX" crossorigin="anonymous"></script>) -->
+<!-- 구글 애드센스 코드는 여기에 삽입 (예:<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX" crossorigin="anonymous"></script>) -->
 
-<script src="https://link.coupang.com/a/i5TDr6Ngl2"></script>
-<style type="text/tailwindcss">
-  @layer components {
-    .lbl { @apply block text-sm font-semibold text-slate-700 mb-1; }
-    .inp { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500; }
-    .card { @apply rounded-2xl bg-white border border-slate-200 shadow-sm p-4; }
-    .btn { @apply inline-flex items-center justify-center rounded-xl px-4 py-3 text-base font-bold transition active:scale-[0.98]; }
-    .btn-primary { @apply bg-indigo-600 text-white hover:bg-indigo-700; }
-    .btn-sub { @apply bg-slate-100 text-slate-700 hover:bg-slate-200; }
-    .sec-title { @apply text-lg font-extrabold text-slate-900; }
-  }
-  html { -webkit-text-size-adjust: 100%; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
-  .tab-on { background:#4f46e5; color:#fff; box-shadow:0 2px 8px rgba(79,70,229,.35); }
-  .tab-off { background:#fff; color:#475569; border:1px solid #e2e8f0; }
-  .bar-track { background:#f1f5f9; border-radius:9999px; height:22px; overflow:hidden; }
-  .bar-fill { height:100%; border-radius:9999px; transition:width .5s ease; min-width:2px; }
-  .ad-slot { margin:12px 0; text-align:center; }
-</style>
-</head>
+<div style="margin: 24px 0; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);">
+  <a href="https://link.coupang.com/a/i5ZD5KT1J6" target="_blank" rel="nofollow noopener" style="display: flex; align-items: center; gap: 16px; text-decoration: none; color: inherit;">
+    
+    <!-- 상품 미리보기 썸네일 박스 -->
+    <div style="width: 76px; height: 76px; border-radius: 12px; background: linear-gradient(135deg, #4f46e5 0%, #3730a3 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: #ffffff; flex-shrink: 0; position: relative; overflow: hidden;">
+      <span style="font-size: 10px; font-weight: 700; background: rgba(255,255,255,0.2); padding: 2px 6px; border-radius: 4px; margin-bottom: 4px;">2026 개정판</span>
+      <span style="font-size: 13px; font-weight: 800; letter-spacing: -0.5px;">절세 가이드</span>
+    </div>
 
-<body class="bg-slate-50 text-slate-800 antialiased">
+    <!-- 텍스트 정보 (명확한 위계) -->
+    <div style="flex: 1; min-width: 0;">
+      <div style="display: flex; align-items: center; gap: 6px; margin-bottom: 4px;">
+        <span style="font-size: 11px; font-weight: 700; color: #4f46e5; background: #eef2ff; padding: 2px 7px; border-radius: 5px;">연말정산 환급 필수</span>
+        <span style="font-size: 11px; font-weight: 600; color: #e11d48;">로켓배송</span>
+      </div>
+      <div style="font-size: 15px; font-weight: 800; color: #0f172a; line-height: 1.35; margin-bottom: 4px; word-break: keep-all;">
+        모르면 매년 40만 원 손해 보는 연말정산·재테크 베스트셀러
+      </div>
+      <div style="font-size: 12px; color: #64748b;">
+        세액공제 한도 끝까지 채우는 실전 절세 아이템 모음 →
+      </div>
+    </div>
 
-<header class="bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
-  <div class="max-w-2xl mx-auto px-4 pt-6 pb-5">
-    <p class="text-xs font-semibold opacity-80">직장인 · 맞벌이 · 자취생 필수</p>
-    <h1 class="text-2xl font-extrabold leading-tight mt-1">2026 머니 계산기 통합 웹앱</h1>
-    <p class="text-sm opacity-90 mt-2">연말정산 카드 황금비율 · 월세 vs 전세대출 · 퇴직금+실업급여+연차수당을 한 곳에서 계산하세요.</p>
+  </a>
+  <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid #f1f5f9; font-size: 11px; color: #94a3b8; text-align: right;">
+    쿠팡 파트너스 활동의 일환으로 일정액의 수수료를 제공받습니다.
   </div>
-</header>
-
-<nav class="sticky top-0 z-30 bg-slate-50/95 backdrop-blur border-b border-slate-200" aria-label="계산기 선택">
-  <div class="max-w-2xl mx-auto px-3 py-2 grid grid-cols-3 gap-2" role="tablist">
-    <button type="button" role="tab" id="tabbtn1" data-tab="1" class="tab-on rounded-xl px-2 py-2 text-xs sm:text-sm font-bold leading-tight">💳 연말정산<br>카드 황금비율</button>
-    <button type="button" role="tab" id="tabbtn2" data-tab="2" class="tab-off rounded-xl px-2 py-2 text-xs sm:text-sm font-bold leading-tight">🏠 월세 vs<br>전세대출</button>
-    <button type="button" role="tab" id="tabbtn3" data-tab="3" class="tab-off rounded-xl px-2 py-2 text-xs sm:text-sm font-bold leading-tight">🧾 퇴직금·실업급여<br>·연차수당</button>
-  </div>
-</nav>
+</div>
 
 <main class="max-w-2xl mx-auto px-4 py-4">
 
@@ -447,35 +352,6 @@
       </dl>
     </section>
   </article>
-  
-<!-- 클릭률을 높이는 카드형 제휴 배너 (면책 조항 바로 위에 배치) -->
-<div class="my-6 rounded-2xl bg-white border-2 border-indigo-100 p-5 shadow-md hover:border-indigo-300 transition">
-  <div class="flex items-center justify-between gap-4">
-    <div class="flex items-start gap-3.5">
-      <div class="w-12 h-12 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-2xl shrink-0">
-        💸
-      </div>
-      <div>
-        <div class="flex items-center gap-2 mb-1">
-          <span class="text-[11px] font-extrabold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded">직장인 절세·방어 필수</span>
-          <span class="text-[11px] font-semibold text-amber-600">★ 로켓배송 베스트</span>
-        </div>
-        <h3 class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
-          모르면 매년 40만 원 손해 보는 연말정산·재테크 필독서 TOP 10
-        </h3>
-        <p class="text-xs text-slate-500 mt-1">
-          올해 세법 개정안 완벽 반영 · 지금 가장 많이 찾는 절세 가이드 확인하기
-        </p>
-      </div>
-    </div>
-    <a href="https://coupang.com" target="_blank" rel="nofollow noopener" class="shrink-0 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-extrabold px-4 py-3 rounded-xl shadow-sm transition">
-      확인하기 →
-    </a>
-  </div>
-  <p class="text-[10px] text-slate-400 mt-3 pt-2.5 border-t border-slate-100">
-    이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
-  </p>
-</div>
 
   <!-- ============ 법적 면책 ============ -->
   <footer class="mt-8 mb-10 rounded-2xl bg-slate-100 p-4 text-xs leading-relaxed text-slate-600">
