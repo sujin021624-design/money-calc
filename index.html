@@ -1,13 +1,15 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
+<meta name="naver-site-verification" content="a486ed2b3d781ba5a8df062fee1eb23ccf9a3f02" />
+<meta name="google-site-verification" content="2jwDLvbmk8Ihx30h-FF4vXhGmX84I5jkmg8uE7_BFYc" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2026 머니 계산기 | 연말정산 맞벌이 카드 황금비율·월세 vs 전세대출·퇴직금 실업급여 계산기</title>
 <meta name="description" content="2026 연말정산 맞벌이 카드 몰아주기 황금비율, 월세 vs 전세대출 손익분기 금리, 퇴직금·실업급여·연차수당 합산 계산기를 한 곳에서. 회원가입 없이 무료로 바로 계산하세요.">
 <meta name="keywords" content="연말정산 계산기, 맞벌이 카드 몰아주기, 신용카드 소득공제, 월세 전세대출 비교, 퇴직금 계산기, 실업급여 계산기, 미사용 연차수당, 2026">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#4f46e5">
+<meta name="theme-color" content="#F4F6F8">
 <link rel="canonical" href="https://YOUR-ID.github.io/YOUR-REPO/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="2026 머니 계산기">
@@ -88,92 +90,176 @@
 }
 </script>
 
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+
 <!-- 구글 애드센스 코드는 여기에 삽입 (예: <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXX" crossorigin="anonymous"></script>) -->
 
 <script src="https://cdn.tailwindcss.com"></script>
-<style type="text/tailwindcss">
-  @layer components {
-    .lbl { @apply block text-sm font-semibold text-slate-700 mb-1; }
-    .inp { @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-3 text-base text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500; }
-    .card { @apply rounded-2xl bg-white border border-slate-200 shadow-sm p-4; }
-    .btn { @apply inline-flex items-center justify-center rounded-xl px-4 py-3 text-base font-bold transition active:scale-[0.98]; }
-    .btn-primary { @apply bg-indigo-600 text-white hover:bg-indigo-700; }
-    .btn-sub { @apply bg-slate-100 text-slate-700 hover:bg-slate-200; }
-    .sec-title { @apply text-lg font-extrabold text-slate-900; }
+<style>
+  :root {
+    --bg: #F4F6F8;
+    --card: #FFFFFF;
+    --line: #E5E8EB;
+    --blue: #3182F6;
+    --blue-weak: #E8F3FF;
+    --ink: #191F28;
+    --ink2: #4E5968;
+    --ink3: #8B95A1;
+    --track: #F2F4F6;
+    --err: #F04452;
+  }
+  html, body, button, input, select, textarea {
+    font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif !important;
   }
   html { -webkit-text-size-adjust: 100%; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; }
-  .tab-on { background:#4f46e5; color:#fff; box-shadow:0 2px 8px rgba(79,70,229,.35); }
-  .tab-off { background:#fff; color:#475569; border:1px solid #e2e8f0; }
-  .bar-track { background:#f1f5f9; border-radius:9999px; height:22px; overflow:hidden; }
-  .bar-fill { height:100%; border-radius:9999px; transition:width .5s ease; min-width:2px; }
-  .ad-slot { margin:12px 0; text-align:center; }
+  body { background: var(--bg); color: var(--ink); letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; }
+
+  /* 헤더 / 탭 */
+  .brand { font-size: 13px; font-weight: 700; color: var(--blue); }
+  .tabs { background: #fff; border-bottom: 1px solid var(--line); }
+  .tab { flex: 1; padding: 14px 4px 12px; font-size: 15px; font-weight: 700; color: var(--ink3); border: 0; border-bottom: 2px solid transparent; background: transparent; cursor: pointer; white-space: nowrap; }
+  .tab[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+  /* 카드 */
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .sec-title { font-size: 22px; font-weight: 800; line-height: 1.35; color: var(--ink); }
+  .sec-desc { font-size: 14px; line-height: 1.55; color: var(--ink2); margin-top: 6px; }
+  .grp { background: #F9FAFB; border-radius: 12px; padding: 14px; }
+  .grp-t { font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+
+  /* 입력 */
+  .lbl { display: block; font-size: 13px; font-weight: 600; color: var(--ink2); margin-bottom: 6px; }
+  .fld { position: relative; }
+  .inp { width: 100%; height: 52px; border: 1px solid var(--line); border-radius: 12px; padding: 0 14px; font-size: 16px; font-weight: 600; color: var(--ink); background: #fff; outline: none; font-variant-numeric: tabular-nums; transition: border-color .15s; }
+  .inp::placeholder { color: #B0B8C1; font-weight: 500; }
+  .inp:focus { border-color: var(--blue); }
+  .fld .inp { padding-right: 38px; }
+  .suf { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; font-weight: 600; color: var(--ink3); pointer-events: none; }
+  select.inp { padding-right: 10px; }
+  input[type="checkbox"] { accent-color: var(--blue); width: 20px; height: 20px; flex: none; }
+  .chk { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; font-weight: 600; color: var(--ink2); line-height: 1.5; }
+
+  /* 버튼 */
+  .btn { display: inline-flex; width: 100%; height: 54px; align-items: center; justify-content: center; border: 0; border-radius: 12px; font-size: 16px; font-weight: 700; cursor: pointer; text-decoration: none; transition: opacity .15s, transform .1s; }
+  .btn:active { transform: scale(.985); }
+  .btn-primary { background: var(--blue); color: #fff; }
+  .btn-primary:hover { opacity: .92; }
+  .btn-weak { background: var(--blue-weak); color: var(--blue); }
+  .btn-ghost { background: var(--track); color: var(--ink2); }
+  .btn-sm { height: 44px; font-size: 14px; }
+
+  /* 결과 */
+  .kpi { font-size: 13px; font-weight: 600; color: var(--ink3); }
+  .head { font-size: 20px; font-weight: 800; line-height: 1.4; color: var(--ink); margin-top: 4px; }
+  .big { font-size: 36px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; color: var(--blue); margin-top: 4px; font-variant-numeric: tabular-nums; }
+  .big-ink { color: var(--ink); }
+  .txt { font-size: 14px; line-height: 1.6; color: var(--ink2); margin-top: 8px; }
+  .hr { height: 1px; background: var(--line); margin: 16px 0; }
+  .row { display: flex; justify-content: space-between; gap: 14px; padding: 11px 0; border-bottom: 1px solid var(--track); font-size: 14px; }
+  .row:last-child { border-bottom: 0; }
+  .row .k { color: var(--ink3); font-weight: 500; }
+  .row .v { color: var(--ink); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+  .row .v.b { color: var(--blue); }
+  .note { font-size: 12px; line-height: 1.6; color: var(--ink3); }
+  .warn { font-size: 13px; line-height: 1.6; color: var(--err); font-weight: 600; }
+  .bar-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; color: var(--ink2); margin-bottom: 6px; font-variant-numeric: tabular-nums; }
+  .bar-track { background: var(--track); border-radius: 9999px; height: 12px; overflow: hidden; position: relative; }
+  .bar-fill { height: 100%; border-radius: 9999px; background: #CBD1D8; transition: width .5s ease; min-width: 3px; }
+  .bar-fill.hl { background: var(--blue); }
+  .seg { display: flex; height: 12px; border-radius: 9999px; overflow: hidden; background: var(--track); margin-top: 14px; }
+
+  /* 공유 박스 / 광고 카드 */
+  .share { background: var(--blue); color: #fff; border-radius: 16px; padding: 22px 20px; }
+  .share-t { font-size: 18px; font-weight: 800; line-height: 1.4; }
+  .share-s { font-size: 13px; opacity: .85; margin: 6px 0 16px; line-height: 1.5; }
+  .btn-white { background: #fff; color: var(--blue); }
+  .btn-tr { background: rgba(255,255,255,.18); color: #fff; }
+  .ad-card { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+  .ad-tag { display: inline-block; font-size: 11px; font-weight: 700; color: var(--ink3); background: var(--track); border-radius: 6px; padding: 3px 8px; }
+  .ad-title { font-size: 16px; font-weight: 800; color: var(--ink); margin-top: 10px; line-height: 1.45; }
+  .ad-desc { font-size: 13px; color: var(--ink2); margin: 4px 0 14px; line-height: 1.55; }
+  .ad-disc { font-size: 11px; color: #A3ABB5; margin-top: 10px; line-height: 1.5; }
+  .ad-slot { margin: 10px 0; }
+
+  /* 아코디언 */
+  .acc details { border-bottom: 1px solid var(--line); }
+  .acc details:last-child { border-bottom: 0; }
+  .acc summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 0; font-size: 15px; font-weight: 700; color: var(--ink); }
+  .acc summary::-webkit-details-marker { display: none; }
+  .acc summary::after { content: "+"; font-size: 22px; font-weight: 400; color: var(--ink3); line-height: 1; }
+  .acc details[open] summary::after { content: "\2212"; }
+  .acc .ans { padding: 0 0 18px; font-size: 14px; line-height: 1.7; color: var(--ink2); }
+  .acc h3 { display: inline; font-size: inherit; font-weight: inherit; }
+
+  details.adv summary { cursor: pointer; font-size: 14px; font-weight: 600; color: var(--ink2); }
+  .toast { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); background: #191F28; color: #fff; font-size: 14px; font-weight: 600; padding: 12px 20px; border-radius: 9999px; z-index: 50; max-width: 90vw; text-align: center; }
 </style>
 </head>
 
-<body class="bg-slate-50 text-slate-800 antialiased">
+<body>
 
-<header class="bg-gradient-to-br from-indigo-600 to-violet-600 text-white">
-  <div class="max-w-2xl mx-auto px-4 pt-6 pb-5">
-    <p class="text-xs font-semibold opacity-80">직장인 · 맞벌이 · 자취생 필수</p>
-    <h1 class="text-2xl font-extrabold leading-tight mt-1">2026 머니 계산기 통합 웹앱</h1>
-    <p class="text-sm opacity-90 mt-2">연말정산 카드 황금비율 · 월세 vs 전세대출 · 퇴직금+실업급여+연차수당을 한 곳에서 계산하세요.</p>
+<header>
+  <div class="max-w-xl mx-auto px-5 pt-7 pb-5">
+    <p class="brand">2026 머니 계산기</p>
+    <h1 style="font-size:26px;font-weight:800;line-height:1.35;margin-top:6px;">직장인·맞벌이·자취생<br>필수 머니 계산기</h1>
+    <p style="font-size:14px;color:var(--ink2);margin-top:8px;line-height:1.55;">연말정산, 월세·전세, 퇴사 후 수령액까지 가입 없이 바로 계산해 보세요.</p>
   </div>
 </header>
 
-<nav class="sticky top-0 z-30 bg-slate-50/95 backdrop-blur border-b border-slate-200" aria-label="계산기 선택">
-  <div class="max-w-2xl mx-auto px-3 py-2 grid grid-cols-3 gap-2" role="tablist">
-    <button type="button" role="tab" id="tabbtn1" data-tab="1" class="tab-on rounded-xl px-2 py-2 text-xs sm:text-sm font-bold leading-tight">💳 연말정산<br>카드 황금비율</button>
-    <button type="button" role="tab" id="tabbtn2" data-tab="2" class="tab-off rounded-xl px-2 py-2 text-xs sm:text-sm font-bold leading-tight">🏠 월세 vs<br>전세대출</button>
-    <button type="button" role="tab" id="tabbtn3" data-tab="3" class="tab-off rounded-xl px-2 py-2 text-xs sm:text-sm font-bold leading-tight">🧾 퇴직금·실업급여<br>·연차수당</button>
+<nav class="tabs sticky top-0 z-30" aria-label="계산기 선택">
+  <div class="max-w-xl mx-auto flex px-2" role="tablist">
+    <button type="button" role="tab" id="tabbtn1" data-tab="1" class="tab" aria-selected="true">카드 황금비율</button>
+    <button type="button" role="tab" id="tabbtn2" data-tab="2" class="tab" aria-selected="false">월세 vs 전세</button>
+    <button type="button" role="tab" id="tabbtn3" data-tab="3" class="tab" aria-selected="false">퇴직금·실업급여</button>
   </div>
 </nav>
 
-<main class="max-w-2xl mx-auto px-4 py-4">
+<main class="max-w-xl mx-auto px-4 py-5">
 
   <div class="ad-slot"><!-- AD_SLOT_TOP --></div>
 
   <!-- ============ 탭 1 ============ -->
   <section id="panel1" role="tabpanel" aria-labelledby="tabbtn1">
-    <h2 class="sec-title">2026 연말정산 맞벌이 카드 몰아주기 황금비율 계산기</h2>
-    <p class="text-sm text-slate-600 mt-1 mb-3">연말까지 남은 소비를 누구 카드로 쓰면 세금이 가장 많이 줄어드는지 시뮬레이션합니다. (올해 지금까지 사용액 기준)</p>
+    <h2 class="sec-title">2026 연말정산 맞벌이<br>카드 몰아주기 황금비율 계산기</h2>
+    <p class="sec-desc">연말까지 남은 소비를 누구 카드로 결제해야 세금이 가장 많이 줄어드는지 계산해요.</p>
 
-    <div class="card space-y-4">
+    <div class="card mt-4" style="display:grid;gap:18px;">
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="lbl" for="t1_hs">남편 총급여 (원)</label>
-          <input id="t1_hs" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 50,000,000">
+          <label class="lbl" for="t1_hs">남편 총급여</label>
+          <input id="t1_hs" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="50,000,000">
         </div>
         <div>
-          <label class="lbl" for="t1_ws">아내 총급여 (원)</label>
-          <input id="t1_ws" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 40,000,000">
+          <label class="lbl" for="t1_ws">아내 총급여</label>
+          <input id="t1_ws" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="40,000,000">
         </div>
       </div>
 
-      <div class="rounded-xl bg-indigo-50 p-3 space-y-3">
-        <p class="text-sm font-bold text-indigo-800">👨 남편 올해 사용액 (현재까지)</p>
+      <div class="grp">
+        <p class="grp-t">남편 올해 사용액 (현재까지)</p>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="lbl" for="t1_hc">신용카드</label>
-            <input id="t1_hc" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+            <input id="t1_hc" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
           </div>
           <div>
             <label class="lbl" for="t1_hd">체크카드·현금영수증</label>
-            <input id="t1_hd" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+            <input id="t1_hd" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
           </div>
         </div>
       </div>
 
-      <div class="rounded-xl bg-pink-50 p-3 space-y-3">
-        <p class="text-sm font-bold text-pink-800">👩 아내 올해 사용액 (현재까지)</p>
+      <div class="grp">
+        <p class="grp-t">아내 올해 사용액 (현재까지)</p>
         <div class="grid grid-cols-2 gap-3">
           <div>
             <label class="lbl" for="t1_wc">신용카드</label>
-            <input id="t1_wc" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+            <input id="t1_wc" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
           </div>
           <div>
             <label class="lbl" for="t1_wd">체크카드·현금영수증</label>
-            <input id="t1_wd" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+            <input id="t1_wd" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
           </div>
         </div>
       </div>
@@ -181,197 +267,231 @@
       <div class="grid grid-cols-2 gap-3">
         <div>
           <label class="lbl" for="t1_rem">연말까지 남은 소비 예정액</label>
-          <input id="t1_rem" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 3,000,000">
+          <input id="t1_rem" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="3,000,000">
         </div>
         <div>
           <label class="lbl" for="t1_mode">결제수단 후보</label>
           <select id="t1_mode" class="inp">
             <option value="auto">최적 자동 선택</option>
-            <option value="credit">신용카드만 사용</option>
+            <option value="credit">신용카드만</option>
             <option value="debit">체크·현금영수증만</option>
           </select>
         </div>
       </div>
 
-      <details class="text-sm">
-        <summary class="cursor-pointer font-semibold text-slate-600">고급 설정: 기타 소득공제 직접 입력 (선택)</summary>
-        <p class="text-xs text-slate-500 mt-2">과세표준 추정에 쓰입니다. 부양가족·주택자금·연금보험료 등 카드 외 소득공제 합계를 알면 입력하세요. 비워두면 본인 기본공제 150만 원과 4대보험 추정액만 반영합니다.</p>
-        <div class="grid grid-cols-2 gap-3 mt-2">
+      <details class="adv">
+        <summary>고급 설정: 기타 소득공제 직접 입력 (선택)</summary>
+        <p class="note" style="margin-top:8px;">과세표준 추정에 쓰여요. 부양가족·주택자금·연금보험료 등 카드 외 소득공제 합계를 알면 입력하세요. 비워두면 본인 기본공제 150만 원과 4대보험 추정액만 반영해요.</p>
+        <div class="grid grid-cols-2 gap-3" style="margin-top:10px;">
           <div>
             <label class="lbl" for="t1_hx">남편 기타 소득공제</label>
-            <input id="t1_hx" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+            <input id="t1_hx" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
           </div>
           <div>
             <label class="lbl" for="t1_wx">아내 기타 소득공제</label>
-            <input id="t1_wx" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
+            <input id="t1_wx" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="0">
           </div>
         </div>
       </details>
 
-      <div class="grid grid-cols-3 gap-2">
-        <button type="button" id="t1_calc" class="btn btn-primary col-span-2">황금비율 계산하기</button>
-        <button type="button" id="t1_demo" class="btn btn-sub">예시 입력</button>
+      <div style="display:grid;gap:8px;">
+        <button type="button" id="t1_calc" class="btn btn-primary">황금비율 계산하기</button>
+        <button type="button" id="t1_demo" class="btn btn-ghost btn-sm">예시 값 넣어보기</button>
       </div>
-      <p id="t1_err" class="text-sm text-rose-600 font-semibold hidden"></p>
+      <p id="t1_err" class="warn hidden"></p>
     </div>
 
-    <div id="res1" class="hidden mt-4 space-y-3" aria-live="polite"></div>
-    <div class="ad-slot"><!-- AD_SLOT_RESULT --></div>
+    <div id="res1" class="hidden mt-4" style="display:none;gap:12px;" aria-live="polite"></div>
+    <!-- AD_SLOT_RESULT -->
+    <div id="after1" class="hidden mt-3" style="gap:12px;"></div>
   </section>
 
   <!-- ============ 탭 2 ============ -->
   <section id="panel2" role="tabpanel" aria-labelledby="tabbtn2" class="hidden">
-    <h2 class="sec-title">2026 자취생·사회초년생 월세 vs 전세대출 손익분기점 계산기</h2>
-    <p class="text-sm text-slate-600 mt-1 mb-3">전세대출 이자+기회비용과 월세 총액을 1년·2년 기준으로 비교하고, 월세가 유리해지는 손익분기 금리를 알려드립니다.</p>
+    <h2 class="sec-title">2026 월세 vs 전세대출<br>손익분기점 계산기</h2>
+    <p class="sec-desc">전세대출 이자·기회비용과 월세 총액을 1년·2년 기준으로 비교하고, 월세가 유리해지는 금리를 알려드려요.</p>
 
-    <div class="card space-y-4">
+    <div class="card mt-4" style="display:grid;gap:18px;">
       <div class="grid grid-cols-2 gap-3">
         <div>
-          <label class="lbl" for="t2_j">전세 보증금 (원)</label>
-          <input id="t2_j" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 150,000,000">
+          <label class="lbl" for="t2_j">전세 보증금</label>
+          <input id="t2_j" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="150,000,000">
         </div>
         <div>
-          <label class="lbl" for="t2_rl">전세대출 금리 (%)</label>
-          <input id="t2_rl" class="inp dec" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 3.8">
+          <label class="lbl" for="t2_rl">전세대출 금리</label>
+          <input id="t2_rl" class="inp dec" data-suf="%" type="text" inputmode="decimal" autocomplete="off" placeholder="3.8">
         </div>
         <div>
-          <label class="lbl" for="t2_d">월세 보증금 (원)</label>
-          <input id="t2_d" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 10,000,000">
+          <label class="lbl" for="t2_d">월세 보증금</label>
+          <input id="t2_d" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="10,000,000">
         </div>
         <div>
-          <label class="lbl" for="t2_m">월세 금액 (원/월)</label>
-          <input id="t2_m" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 600,000">
+          <label class="lbl" for="t2_m">월세 금액 (월)</label>
+          <input id="t2_m" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="600,000">
         </div>
         <div>
-          <label class="lbl" for="t2_f">내 여유자금 (원)</label>
-          <input id="t2_f" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 30,000,000">
+          <label class="lbl" for="t2_f">내 여유자금</label>
+          <input id="t2_f" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="30,000,000">
         </div>
         <div>
-          <label class="lbl" for="t2_rd">예금 금리 (%) · 기회비용</label>
-          <input id="t2_rd" class="inp dec" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 3.0">
+          <label class="lbl" for="t2_rd">예금 금리 (기회비용)</label>
+          <input id="t2_rd" class="inp dec" data-suf="%" type="text" inputmode="decimal" autocomplete="off" placeholder="3.0">
         </div>
       </div>
 
-      <div class="rounded-xl bg-emerald-50 p-3 space-y-3">
-        <label class="flex items-start gap-2 text-sm font-semibold text-emerald-900">
-          <input id="t2_credit" type="checkbox" class="mt-1 h-5 w-5 rounded">
-          <span>월세 세액공제 반영 (무주택 세대주, 총급여 8천만 원 이하, 국민주택규모 또는 기준시가 4억 원 이하 주택)</span>
+      <div class="grp" style="display:grid;gap:12px;">
+        <label class="chk">
+          <input id="t2_credit" type="checkbox">
+          <span>월세 세액공제 반영<br><span style="font-weight:500;color:var(--ink3);font-size:13px;">무주택 세대주 · 총급여 8천만 원 이하 · 국민주택규모 또는 기준시가 4억 원 이하</span></span>
         </label>
         <div id="t2_salbox" class="hidden">
-          <label class="lbl" for="t2_sal">내 총급여 (원) - 공제율 판정용</label>
-          <input id="t2_sal" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 35,000,000">
-          <p class="text-xs text-slate-500 mt-1">총급여 5,500만 원 이하 17%, 8,000만 원 이하 15%, 연 월세 한도 1,000만 원.</p>
+          <label class="lbl" for="t2_sal">내 총급여 (공제율 판정용)</label>
+          <input id="t2_sal" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="35,000,000">
+          <p class="note" style="margin-top:6px;">총급여 5,500만 원 이하 17%, 8,000만 원 이하 15% · 연 월세 한도 1,000만 원</p>
         </div>
       </div>
 
-      <div class="grid grid-cols-3 gap-2">
-        <button type="button" id="t2_calc" class="btn btn-primary col-span-2">손익분기점 계산하기</button>
-        <button type="button" id="t2_demo" class="btn btn-sub">예시 입력</button>
+      <div style="display:grid;gap:8px;">
+        <button type="button" id="t2_calc" class="btn btn-primary">손익분기점 계산하기</button>
+        <button type="button" id="t2_demo" class="btn btn-ghost btn-sm">예시 값 넣어보기</button>
       </div>
-      <p class="text-xs text-slate-500">내 여유자금은 전세 보증금과 월세 보증금에 먼저 투입하고, 모자란 금액은 전세대출 금리로 빌리는 것으로 가정합니다.</p>
-      <p id="t2_err" class="text-sm text-rose-600 font-semibold hidden"></p>
+      <p class="note">내 여유자금은 전세 보증금과 월세 보증금에 먼저 쓰고, 모자란 금액은 전세대출 금리로 빌리는 것으로 가정해요.</p>
+      <p id="t2_err" class="warn hidden"></p>
     </div>
 
-    <div id="res2" class="hidden mt-4 space-y-3" aria-live="polite"></div>
-    <div class="ad-slot"><!-- AD_SLOT_RESULT --></div>
+    <div id="res2" class="hidden mt-4" style="display:none;gap:12px;" aria-live="polite"></div>
+    <!-- AD_SLOT_RESULT -->
+    <div id="after2" class="hidden mt-3" style="gap:12px;"></div>
   </section>
 
   <!-- ============ 탭 3 ============ -->
   <section id="panel3" role="tabpanel" aria-labelledby="tabbtn3" class="hidden">
-    <h2 class="sec-title">2026 퇴사 시 퇴직금 + 실업급여 + 미사용 연차수당 통합 계산기</h2>
-    <p class="text-sm text-slate-600 mt-1 mb-3">퇴사 후 받을 수 있는 돈을 한눈에 합산합니다. (2026년 최저임금 10,320원, 구직급여 상한 68,100원·하한 66,048원 적용)</p>
+    <h2 class="sec-title">2026 퇴사 시 퇴직금 +<br>실업급여 + 연차수당 계산기</h2>
+    <p class="sec-desc">퇴사 후 받을 수 있는 돈을 한 번에 합산해요. 2026년 최저임금 10,320원, 구직급여 상한 68,100원·하한 66,048원 기준이에요.</p>
 
-    <div class="card space-y-4">
+    <div class="card mt-4" style="display:grid;gap:18px;">
       <div class="grid grid-cols-2 gap-3">
         <div>
           <label class="lbl" for="t3_hire">입사일</label>
           <input id="t3_hire" class="inp" type="date">
         </div>
         <div>
-          <label class="lbl" for="t3_end">퇴사 예정일 (마지막 근무일)</label>
+          <label class="lbl" for="t3_end">퇴사 예정일</label>
           <input id="t3_end" class="inp" type="date">
         </div>
         <div>
-          <label class="lbl" for="t3_pay">세전 월평균 급여 (원)</label>
-          <input id="t3_pay" class="inp money" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 3,000,000">
+          <label class="lbl" for="t3_pay">세전 월평균 급여</label>
+          <input id="t3_pay" class="inp money" data-suf="원" type="text" inputmode="numeric" autocomplete="off" placeholder="3,000,000">
         </div>
         <div>
-          <label class="lbl" for="t3_leave">남은 연차 일수</label>
-          <input id="t3_leave" class="inp dec" type="text" inputmode="decimal" autocomplete="off" placeholder="예: 7.5">
+          <label class="lbl" for="t3_leave">남은 연차</label>
+          <input id="t3_leave" class="inp dec" data-suf="일" type="text" inputmode="decimal" autocomplete="off" placeholder="7.5">
         </div>
         <div>
           <label class="lbl" for="t3_age">만 나이</label>
-          <input id="t3_age" class="inp" type="text" inputmode="numeric" autocomplete="off" placeholder="예: 32">
-        </div>
-        <div class="flex items-end">
-          <label class="flex items-start gap-2 text-sm font-semibold text-slate-700 pb-3">
-            <input id="t3_invol" type="checkbox" class="mt-1 h-5 w-5 rounded" checked>
-            <span>비자발적 퇴사 (권고사직·계약만료·정리해고 등)</span>
-          </label>
+          <input id="t3_age" class="inp" data-suf="세" type="text" inputmode="numeric" autocomplete="off" placeholder="32">
         </div>
       </div>
 
-      <div class="grid grid-cols-3 gap-2">
-        <button type="button" id="t3_calc" class="btn btn-primary col-span-2">총 수령액 계산하기</button>
-        <button type="button" id="t3_demo" class="btn btn-sub">예시 입력</button>
+      <div class="grp">
+        <label class="chk">
+          <input id="t3_invol" type="checkbox" checked>
+          <span>비자발적 퇴사<br><span style="font-weight:500;color:var(--ink3);font-size:13px;">권고사직·계약만료·정리해고 등. 해제하면 실업급여를 0원으로 계산해요.</span></span>
+        </label>
       </div>
-      <p class="text-xs text-slate-500">자발적 퇴사라도 임금체불·직장 내 괴롭힘 등 정당한 사유가 인정되면 실업급여를 받을 수 있습니다. 체크를 해제하면 실업급여를 0원으로 계산합니다.</p>
-      <p id="t3_err" class="text-sm text-rose-600 font-semibold hidden"></p>
+
+      <div style="display:grid;gap:8px;">
+        <button type="button" id="t3_calc" class="btn btn-primary">총 수령액 계산하기</button>
+        <button type="button" id="t3_demo" class="btn btn-ghost btn-sm">예시 값 넣어보기</button>
+      </div>
+      <p id="t3_err" class="warn hidden"></p>
     </div>
 
-    <div id="res3" class="hidden mt-4 space-y-3" aria-live="polite"></div>
-    <div class="ad-slot"><!-- AD_SLOT_RESULT --></div>
+    <div id="res3" class="hidden mt-4" style="display:none;gap:12px;" aria-live="polite"></div>
+    <!-- AD_SLOT_RESULT -->
+    <div id="after3" class="hidden mt-3" style="gap:12px;"></div>
   </section>
 
-  <!-- ============ 공유 영역 ============ -->
-  <div id="shareBar" class="hidden card mt-2 space-y-2">
-    <p class="text-sm font-bold text-slate-700">📤 계산 결과 공유</p>
-    <div class="grid grid-cols-3 gap-2">
-      <button type="button" id="btnCopy" class="btn btn-primary col-span-3 sm:col-span-1 text-sm">📋 계산 결과 복사하기</button>
-      <button type="button" id="btnShare" class="btn btn-sub text-sm">📱 공유하기</button>
-      <a id="btnX" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sub text-sm">𝕏 에 올리기</a>
+  <!-- ============ SEO 가이드 · FAQ 아코디언 ============ -->
+  <section class="mt-10" aria-labelledby="guideTitle">
+    <h2 id="guideTitle" style="font-size:18px;font-weight:800;margin-bottom:10px;">계산 가이드 · 자주 묻는 질문</h2>
+    <div class="card acc" style="padding:4px 20px;">
+      <details>
+        <summary><h3>연말정산 맞벌이 카드 몰아주기, 이렇게 계산해요</h3></summary>
+        <div class="ans">
+          <p>신용카드·체크카드·현금영수증 소득공제는 각자 총급여의 25%를 초과해서 쓴 금액부터 적용됩니다. 최소 사용 문턱(25%)까지는 카드 종류와 상관없이 공제가 없고, 문턱을 넘긴 뒤에는 신용카드 15%, 체크카드·현금영수증 30%(전통시장·대중교통 40%)의 공제율이 적용됩니다. 공제 한도는 총급여 7천만 원 이하 300만 원, 7천만 원 초과 1억 2천만 원 이하 250만 원, 1억 2천만 원 초과 200만 원입니다.</p>
+          <p style="margin-top:10px;">맞벌이 부부는 서로의 카드 사용액을 합칠 수 없어 각자의 문턱과 한도를 따로 계산해야 합니다. 일반적으로 (1) 아직 25% 문턱을 넘기지 못한 배우자는 문턱까지 신용카드로 채우고, (2) 문턱을 넘긴 배우자는 공제율이 높은 체크카드·현금영수증으로 쓰며, (3) 공제 한도가 찬 배우자는 더 쓰지 않고 상대 배우자에게 몰아주는 것이 유리합니다. 같은 공제액이라도 한계세율(6~45%)이 높은 배우자의 세금이 더 크게 줄어들기 때문에, 이 계산기는 한계세율 차이와 지방소득세 10%까지 함께 반영해 예상 절세액을 비교합니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary><h3>월세 vs 전세대출, 손익분기 금리란?</h3></summary>
+        <div class="ans">
+          <p>전세는 대출이자와 내 돈이 묶이는 기회비용(예금이자 포기분)이 비용이고, 월세는 12개월치 월세와 월세 보증금의 기회비용이 비용입니다. 전세대출 금리가 높아질수록 전세 비용이 늘어나므로, 두 비용이 같아지는 금리가 손익분기 금리입니다. 내 전세대출 금리가 이 값보다 높으면 월세가, 낮으면 전세가 유리합니다. 무주택 세대주이고 총급여 8천만 원 이하라면 월세 세액공제(연 월세 1,000만 원 한도, 17% 또는 15%)로 월세 부담을 더 줄일 수 있습니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary><h3>퇴직금·실업급여·연차수당 한 번에 계산하기</h3></summary>
+        <div class="ans">
+          <p>퇴직금은 1일 평균임금 × 30일 × (재직일수 ÷ 365)로 계산하며 1년 이상 근무해야 발생합니다. 실업급여(구직급여)는 퇴직 전 평균임금의 60%를 하루 금액으로 보되, 2026년에는 상한 68,100원, 하한 66,048원이 적용됩니다. 지급일수(소정급여일수)는 고용보험 가입기간과 나이에 따라 120일에서 최대 270일까지이며, 이직 전 18개월 중 180일 이상 가입하고 비자발적으로 퇴사해야 합니다. 미사용 연차수당은 1일 통상임금 × 남은 연차 일수로 정산합니다.</p>
+        </div>
+      </details>
+      <details>
+        <summary><h3>Q. 맞벌이는 카드를 누구에게 몰아줘야 하나요?</h3></summary>
+        <div class="ans">25% 문턱을 이미 넘긴 배우자, 공제 한도가 남은 배우자, 한계세율이 높은 배우자 순으로 유리합니다. 계산기에서 남은 소비액을 입력하면 최적 배분을 찾아드려요.</div>
+      </details>
+      <details>
+        <summary><h3>Q. 신용카드와 체크카드 공제율 차이는?</h3></summary>
+        <div class="ans">총급여 25% 초과분에 대해 신용카드 15%, 체크카드·현금영수증 30%이고, 전통시장·대중교통은 40%입니다.</div>
+      </details>
+      <details>
+        <summary><h3>Q. 월세 vs 전세대출 판단 기준은?</h3></summary>
+        <div class="ans">1년 총비용(이자+기회비용 vs 월세 총액)과 손익분기 금리를 비교합니다. 월세 세액공제를 받는다면 월세가 더 유리해질 수 있어요.</div>
+      </details>
+      <details>
+        <summary><h3>Q. 퇴직금 계산식은?</h3></summary>
+        <div class="ans">1일 평균임금 × 30일 × 재직일수 ÷ 365이며, 계속근로기간 1년 이상이어야 합니다.</div>
+      </details>
+      <details>
+        <summary><h3>Q. 2026년 실업급여 상·하한액은?</h3></summary>
+        <div class="ans">1일 상한 68,100원, 하한 66,048원이며 2026년 1월 1일 이후 퇴사자부터 적용됩니다. 소정급여일수는 50세 미만 120~240일, 50세 이상 120~270일입니다.</div>
+      </details>
+      <details>
+        <summary><h3>Q. 미사용 연차수당은 어떻게 구하나요?</h3></summary>
+        <div class="ans">월 통상임금 ÷ 209시간 × 8시간으로 1일 통상임금을 구한 뒤 남은 연차 일수를 곱합니다.</div>
+      </details>
     </div>
-    <p class="text-xs text-slate-500">복사 후 카카오톡 대화창에 붙여넣기 하면 바로 공유할 수 있어요.</p>
-  </div>
-
-  <!-- ============ SEO 가이드 콘텐츠 ============ -->
-  <article class="mt-8 space-y-6 text-sm leading-relaxed text-slate-700">
-    <section>
-      <h2 class="text-base font-extrabold text-slate-900">연말정산 맞벌이 카드 몰아주기, 이렇게 계산합니다</h2>
-      <p class="mt-2">신용카드·체크카드·현금영수증 소득공제는 각자 총급여의 25%를 초과해서 쓴 금액부터 적용됩니다. 최소 사용 문턱(25%)까지는 카드 종류와 상관없이 공제가 없고, 문턱을 넘긴 뒤에는 신용카드 15%, 체크카드·현금영수증 30%(전통시장·대중교통 40%)의 공제율이 적용됩니다. 공제 한도는 총급여 7천만 원 이하 300만 원, 7천만 원 초과 1억 2천만 원 이하 250만 원, 1억 2천만 원 초과 200만 원입니다.</p>
-      <p class="mt-2">맞벌이 부부는 소득이 있는 배우자의 카드 사용액을 서로 합칠 수 없으므로 각자의 문턱과 한도를 따로 계산해야 합니다. 일반적으로 (1) 아직 25% 문턱을 넘기지 못한 배우자는 문턱까지 신용카드로 채우고, (2) 문턱을 넘긴 배우자는 공제율이 높은 체크카드·현금영수증으로 쓰며, (3) 공제 한도가 찬 배우자는 더 이상 쓰지 않고 상대 배우자에게 몰아주는 것이 유리합니다. 같은 공제액이라도 한계세율(6~45%)이 높은 배우자의 과세표준이 더 크게 줄어드는 만큼 절세 효과가 커지기 때문에, 이 계산기는 한계세율 차이와 지방소득세 10%까지 함께 반영해 예상 절세액을 비교합니다.</p>
-    </section>
-    <section>
-      <h2 class="text-base font-extrabold text-slate-900">월세 vs 전세대출, 손익분기 금리란?</h2>
-      <p class="mt-2">전세는 대출이자와 내 돈이 묶이는 기회비용(예금이자 포기분)이 비용이고, 월세는 12개월치 월세와 월세 보증금의 기회비용이 비용입니다. 전세대출 금리가 높아질수록 전세 비용이 늘어나므로, 두 비용이 같아지는 금리가 손익분기 금리입니다. 내 전세대출 금리가 이 값보다 높으면 월세가, 낮으면 전세가 유리합니다. 무주택 세대주이고 총급여 8천만 원 이하라면 월세 세액공제(연 월세 1,000만 원 한도, 17% 또는 15%)로 월세 부담을 더 줄일 수 있습니다.</p>
-    </section>
-    <section>
-      <h2 class="text-base font-extrabold text-slate-900">퇴직금·실업급여·연차수당 한 번에 계산하기</h2>
-      <p class="mt-2">퇴직금은 1일 평균임금 × 30일 × (재직일수 ÷ 365)로 계산하며 1년 이상 근무해야 발생합니다. 실업급여(구직급여)는 퇴직 전 평균임금의 60%를 하루 금액으로 보되, 2026년에는 상한 68,100원, 하한 66,048원이 적용됩니다. 지급일수(소정급여일수)는 고용보험 가입기간과 나이에 따라 120일에서 최대 270일까지이며, 이직 전 18개월 중 180일 이상 가입하고 비자발적으로 퇴사해야 합니다. 미사용 연차수당은 1일 통상임금 × 남은 연차 일수로 정산합니다.</p>
-    </section>
-
-    <section>
-      <h2 class="text-base font-extrabold text-slate-900">자주 묻는 질문 (FAQ)</h2>
-      <dl class="mt-2 space-y-3">
-        <div><dt class="font-bold text-slate-900">Q. 맞벌이는 카드를 누구에게 몰아줘야 하나요?</dt><dd>25% 문턱을 이미 넘긴 배우자, 한도가 남은 배우자, 한계세율이 높은 배우자 순으로 유리합니다. 계산기로 남은 소비액을 나눠 비교해 보세요.</dd></div>
-        <div><dt class="font-bold text-slate-900">Q. 신용카드와 체크카드 공제율 차이는?</dt><dd>25% 초과분에 대해 신용카드 15%, 체크카드·현금영수증 30%입니다. 전통시장·대중교통은 40%입니다.</dd></div>
-        <div><dt class="font-bold text-slate-900">Q. 월세 vs 전세대출 판단 기준은?</dt><dd>1년 총비용(이자+기회비용 vs 월세 총액)과 손익분기 금리를 비교합니다. 월세 세액공제를 받는다면 월세가 더 유리해질 수 있습니다.</dd></div>
-        <div><dt class="font-bold text-slate-900">Q. 퇴직금 계산식은?</dt><dd>1일 평균임금 × 30일 × 재직일수 ÷ 365이며, 계속근로기간 1년 이상이어야 합니다.</dd></div>
-        <div><dt class="font-bold text-slate-900">Q. 2026년 실업급여 상·하한액은?</dt><dd>1일 상한 68,100원, 하한 66,048원이며 2026년 1월 1일 이후 퇴사자부터 적용됩니다.</dd></div>
-        <div><dt class="font-bold text-slate-900">Q. 미사용 연차수당은 어떻게 구하나요?</dt><dd>월 통상임금 ÷ 209시간 × 8시간으로 1일 통상임금을 구한 뒤 남은 연차 일수를 곱합니다.</dd></div>
-      </dl>
-    </section>
-  </article>
+  </section>
 
   <!-- ============ 법적 면책 ============ -->
-  <footer class="mt-8 mb-10 rounded-2xl bg-slate-100 p-4 text-xs leading-relaxed text-slate-600">
-    <p class="font-bold text-slate-700 mb-1">⚠️ 면책 조항</p>
-    <p>본 계산 결과는 2026년 기준 모의 계산이며, 실제 세액 및 수령액과 차이가 있을 수 있으므로 참고용으로만 활용하시기 바랍니다.</p>
-    <p class="mt-2">연말정산은 국세청 홈택스 '연말정산 미리보기', 실업급여는 고용보험(고용24), 퇴직금·연차수당은 사업장 및 고용노동부 기준을 최종 확인하세요. 과세표준은 근로소득공제·본인 기본공제·4대보험 추정액을 이용한 간이 추정치이며, 신용카드 추가 공제한도(전통시장·대중교통·도서공연 등, 자녀 수에 따른 한도 확대)와 세액공제 항목은 반영하지 않습니다.</p>
+  <footer class="mt-8 mb-12 px-1">
+    <p style="font-size:13px;font-weight:700;color:var(--ink2);">면책 조항</p>
+    <p class="note" style="margin-top:6px;">본 계산 결과는 2026년 기준 모의 계산이며, 실제 세액 및 수령액과 차이가 있을 수 있으므로 참고용으로만 활용하시기 바랍니다.</p>
+    <p class="note" style="margin-top:8px;">연말정산은 국세청 홈택스 '연말정산 미리보기', 실업급여는 고용보험(고용24), 퇴직금·연차수당은 사업장 및 고용노동부 기준을 최종 확인하세요. 과세표준은 근로소득공제·본인 기본공제·4대보험 추정액을 이용한 간이 추정치이며, 신용카드 추가 공제한도(전통시장·대중교통·도서공연 등, 자녀 수에 따른 한도 확대)와 세액공제 항목은 반영하지 않습니다.</p>
   </footer>
 </main>
 
-<div id="toast" class="fixed left-1/2 -translate-x-1/2 bottom-6 z-50 hidden rounded-full bg-slate-900 text-white text-sm font-semibold px-5 py-3 shadow-lg"></div>
+<!-- 결과 아래 공유 박스 + 제휴 배너 템플릿 (AD_SLOT_RESULT 영역에 복제되어 들어갑니다) -->
+<template id="tplAfter">
+  <div class="share">
+    <p class="share-t">결과를 배우자·동료에게 보내보세요</p>
+    <p class="share-s">요약을 복사해 카카오톡이나 X에 붙여넣으면 바로 공유돼요.</p>
+    <button type="button" class="btn btn-white" data-act="copy">내 결과 요약 복사해서 카톡/X에 공유하기</button>
+    <div class="grid grid-cols-2 gap-2" style="margin-top:8px;">
+      <button type="button" class="btn btn-tr btn-sm" data-act="share">공유하기</button>
+      <a class="btn btn-tr btn-sm x-link" href="#" target="_blank" rel="noopener noreferrer">X에 올리기</a>
+    </div>
+  </div>
+
+  <aside class="ad-card" aria-label="추천 제휴 배너">
+    <span class="ad-tag">추천 · 광고</span>
+    <p class="ad-title"></p>
+    <p class="ad-desc"></p>
+    <a class="btn btn-weak btn-sm" href="https://link.coupang.com/여기에내링크넣기" target="_blank" rel="sponsored nofollow noopener">쿠팡에서 추천 상품 보기</a>
+    <p class="ad-disc">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  </aside>
+</template>
+
+<div id="toast" class="toast hidden" role="status"></div>
 
 <script>
 (function () {
@@ -379,17 +499,23 @@
 
   /* ===================== 2026 기준 상수 ===================== */
   var CFG = {
-    MIN_WAGE: 10320,            // 2026 최저임금(시급)
-    UI_UPPER: 68100,            // 구직급여 1일 상한액
-    UI_LOWER: 66048,            // 구직급여 1일 하한액 (최저임금 x 80% x 8h)
-    UI_RATE: 0.6,               // 평균임금의 60%
-    MONTHLY_HOURS: 209,         // 월 소정근로시간(주휴 포함)
-    LOCAL_TAX: 1.1,             // 지방소득세 10% 가산
-    CARD_THRESHOLD: 0.25,       // 총급여 25%
+    MIN_WAGE: 10320,
+    UI_UPPER: 68100,
+    UI_LOWER: 66048,
+    UI_RATE: 0.6,
+    MONTHLY_HOURS: 209,
+    LOCAL_TAX: 1.1,
+    CARD_THRESHOLD: 0.25,
     CREDIT_RATE: 0.15,
     DEBIT_RATE: 0.30,
-    RENT_LIMIT: 10000000,       // 월세 세액공제 연 한도
+    RENT_LIMIT: 10000000,
     PENSION_CAP_SALARY: 79000000
+  };
+
+  var AD_COPY = {
+    1: ['연말 소비, 필요한 것만 알뜰하게', '남은 소비 계획이 있다면 오늘의 쿠팡 추천 상품을 둘러보세요.'],
+    2: ['새 집 살림, 가성비로 채워보세요', '자취·이사 준비에 필요한 생활용품을 쿠팡에서 비교해 보세요.'],
+    3: ['퇴사 후 재정비를 위한 추천 상품', '이직 준비와 생활 정리에 필요한 아이템을 모아봤어요.']
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -406,7 +532,31 @@
     var v = parseFloat(String(el.value || '').replace(/[^\d.]/g, ''));
     return isNaN(v) ? 0 : v;
   };
-  var pct = function (n, d) { return (Math.round(n * Math.pow(10, d || 2)) / Math.pow(10, d || 2)).toLocaleString('ko-KR') + '%'; };
+  var pct = function (n, d) {
+    var p = Math.pow(10, d == null ? 2 : d);
+    return (Math.round(n * p) / p).toLocaleString('ko-KR') + '%';
+  };
+
+  /* 렌더 헬퍼 */
+  function row(k, v, cls) { return '<div class="row"><span class="k">' + k + '</span><span class="v ' + (cls || '') + '">' + v + '</span></div>'; }
+  function bar(label, val, max, hl) {
+    var w = max > 0 ? Math.max(0, val) / max * 100 : 0;
+    return '<div style="margin-bottom:14px;"><div class="bar-label"><span>' + label + '</span><span>' + won(val) + '</span></div>' +
+      '<div class="bar-track"><div class="bar-fill' + (hl ? ' hl' : '') + '" style="width:' + w + '%"></div></div></div>';
+  }
+  function card(inner) { return '<div class="card">' + inner + '</div>'; }
+
+  /* 입력창 단위(suffix) 래핑 */
+  Array.prototype.forEach.call(document.querySelectorAll('input[data-suf]'), function (el) {
+    var wrap = document.createElement('div');
+    wrap.className = 'fld';
+    el.parentNode.insertBefore(wrap, el);
+    wrap.appendChild(el);
+    var s = document.createElement('span');
+    s.className = 'suf';
+    s.textContent = el.getAttribute('data-suf');
+    wrap.appendChild(s);
+  });
 
   /* ===================== 천 단위 콤마 포맷 ===================== */
   function formatMoneyInput(el) {
@@ -421,7 +571,7 @@
         if (/\d/.test(el.value.charAt(i))) c++;
       }
       el.setSelectionRange(i, i);
-    } catch (e) { /* 일부 브라우저 무시 */ }
+    } catch (e) { /* 무시 */ }
   }
   function sanitizeDecimal(el) {
     var v = el.value.replace(/[^\d.]/g, '');
@@ -448,6 +598,25 @@
     el.textContent = msg;
     el.classList.remove('hidden');
   }
+  function showRes(n, html) {
+    var r = $('res' + n);
+    r.innerHTML = html;
+    r.classList.remove('hidden');
+    r.style.display = 'grid';
+    var a = $('after' + n);
+    a.classList.remove('hidden');
+    a.style.display = 'grid';
+    r.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  /* ===================== 공유 박스 + 제휴 배너 삽입 ===================== */
+  var tpl = $('tplAfter');
+  [1, 2, 3].forEach(function (n) {
+    var frag = tpl.content.cloneNode(true);
+    frag.querySelector('.ad-title').textContent = AD_COPY[n][0];
+    frag.querySelector('.ad-desc').textContent = AD_COPY[n][1];
+    $('after' + n).appendChild(frag);
+  });
 
   /* ===================== 토스트 / 복사 / 공유 ===================== */
   var toastTimer = null;
@@ -456,13 +625,7 @@
     t.textContent = msg;
     t.classList.remove('hidden');
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () { t.classList.add('hidden'); }, 2200);
-  }
-  function copyText(text) {
-    if (navigator.clipboard && window.isSecureContext) {
-      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
-    }
-    return Promise.resolve(legacyCopy(text));
+    toastTimer = setTimeout(function () { t.classList.add('hidden'); }, 2400);
   }
   function legacyCopy(text) {
     var ta = document.createElement('textarea');
@@ -479,36 +642,42 @@
     document.body.removeChild(ta);
     return ok;
   }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
 
   var lastText = { 1: '', 2: '', 3: '' };
   var activeTab = 1;
 
+  function pageUrl() { return location.href.split('#')[0]; }
   function shareText() {
     var t = lastText[activeTab];
-    var url = location.href.split('#')[0];
-    return t ? (t + '\n\n▶ 직접 계산해보기: ' + url) : '';
+    return t ? (t + '\n\n직접 계산해보기: ' + pageUrl()) : '';
   }
-  function updateShareBar() {
-    var bar = $('shareBar');
-    var t = lastText[activeTab];
-    if (!t) { bar.classList.add('hidden'); return; }
-    bar.classList.remove('hidden');
-    $('btnX').href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(t.slice(0, 220)) + '&url=' + encodeURIComponent(location.href.split('#')[0]);
+  function updateXLinks() {
+    var t = lastText[activeTab] || '2026 머니 계산기';
+    var href = 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(t.slice(0, 220)) + '&url=' + encodeURIComponent(pageUrl());
+    Array.prototype.forEach.call(document.querySelectorAll('.x-link'), function (a) { a.href = href; });
   }
-  $('btnCopy').addEventListener('click', function () {
+  document.addEventListener('click', function (ev) {
+    var btn = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    if (!btn) return;
+    var act = btn.getAttribute('data-act');
     var t = shareText();
     if (!t) { toast('먼저 계산을 실행해 주세요'); return; }
-    Promise.resolve(copyText(t)).then(function (ok) {
-      toast(ok ? '✅ 복사 완료! 카톡·X에 붙여넣기 하세요' : '복사에 실패했어요. 길게 눌러 직접 복사해 주세요');
-    });
-  });
-  $('btnShare').addEventListener('click', function () {
-    var t = shareText();
-    if (!t) { toast('먼저 계산을 실행해 주세요'); return; }
-    if (navigator.share) {
-      navigator.share({ title: '2026 머니 계산기', text: lastText[activeTab], url: location.href.split('#')[0] }).catch(function () {});
-    } else {
-      Promise.resolve(copyText(t)).then(function () { toast('공유 기능이 없어 결과를 복사했어요'); });
+    if (act === 'copy') {
+      Promise.resolve(copyText(t)).then(function (ok) {
+        toast(ok ? '복사했어요. 카톡이나 X에 붙여넣기 하세요' : '복사에 실패했어요. 길게 눌러 직접 복사해 주세요');
+      });
+    } else if (act === 'share') {
+      if (navigator.share) {
+        navigator.share({ title: '2026 머니 계산기', text: lastText[activeTab], url: pageUrl() }).catch(function () {});
+      } else {
+        Promise.resolve(copyText(t)).then(function () { toast('공유 기능이 없어 결과를 복사했어요'); });
+      }
     }
   });
 
@@ -517,13 +686,10 @@
     activeTab = n;
     for (var i = 1; i <= 3; i++) {
       $('panel' + i).classList.toggle('hidden', i !== n);
-      var b = $('tabbtn' + i);
-      b.classList.toggle('tab-on', i === n);
-      b.classList.toggle('tab-off', i !== n);
-      b.setAttribute('aria-selected', i === n ? 'true' : 'false');
+      $('tabbtn' + i).setAttribute('aria-selected', i === n ? 'true' : 'false');
     }
     try { history.replaceState(null, '', '#tab' + n); } catch (e) { /* 무시 */ }
-    updateShareBar();
+    updateXLinks();
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-tab]'), function (b) {
@@ -564,7 +730,6 @@
     return Math.min(d, 20000000);
   }
   function socialInsurance(s) {
-    // 국민연금(4.75%, 상한 적용) + 건강·장기요양·고용보험 약 4.97%
     return Math.min(s, CFG.PENSION_CAP_SALARY) * 0.0475 + s * 0.0497;
   }
   function cardLimit(s) {
@@ -572,14 +737,13 @@
     if (s <= 120000000) return 2500000;
     return 2000000;
   }
-  // 카드 소득공제액 (신용 c, 체크·현금영수증 d)
   function cardDeduction(s, c, d) {
     if (s <= 0) return 0;
     var thr = s * CFG.CARD_THRESHOLD;
     if (c + d <= thr) return 0;
     var ded;
     if (c >= thr) ded = (c - thr) * CFG.CREDIT_RATE + d * CFG.DEBIT_RATE;
-    else ded = (d - (thr - c)) * CFG.DEBIT_RATE;   // 최저사용금액을 신용카드 → 체크 순으로 차감
+    else ded = (d - (thr - c)) * CFG.DEBIT_RATE;
     return Math.min(ded, cardLimit(s));
   }
   function makePerson(s, c, d, extra) {
@@ -618,19 +782,19 @@
   }
   var mName = function (m) { return m === 'c' ? '신용카드' : '체크카드·현금영수증'; };
 
-  function statusBlock(label, color, P) {
+  function statusBlock(label, P) {
     var used = P.c + P.d;
     var prog = P.thr > 0 ? Math.min(100, used / P.thr * 100) : 0;
     var left = Math.max(0, P.thr - used);
     var limitUsed = P.lim > 0 ? Math.min(100, P.ded / P.lim * 100) : 0;
     var rate = marginalRate(Math.max(0, P.b0 - P.ded));
-    return '<div class="rounded-xl border border-slate-200 p-3">' +
-      '<div class="flex items-center justify-between"><p class="font-bold ' + color + '">' + label + '</p>' +
-      '<p class="text-xs text-slate-500">추정 한계세율 ' + Math.round(rate * 100) + '% (+지방세 10%)</p></div>' +
-      '<p class="text-xs text-slate-500 mt-2">25% 문턱 ' + won(P.thr) + ' 대비 ' + pct(prog, 0) + (left > 0 ? ' · 문턱까지 ' + won(left) : ' · 문턱 초과') + '</p>' +
-      '<div class="bar-track mt-1" style="height:10px"><div class="bar-fill bg-indigo-400" style="width:' + prog + '%"></div></div>' +
-      '<p class="text-xs text-slate-500 mt-2">현재 카드 공제액 ' + won(P.ded) + ' / 한도 ' + won(P.lim) + '</p>' +
-      '<div class="bar-track mt-1" style="height:10px"><div class="bar-fill bg-emerald-400" style="width:' + limitUsed + '%"></div></div>' +
+    return '<div>' +
+      '<div style="display:flex;justify-content:space-between;align-items:baseline;"><p style="font-size:15px;font-weight:800;">' + label + '</p>' +
+      '<p class="note">추정 한계세율 ' + Math.round(rate * 100) + '%</p></div>' +
+      '<p class="note" style="margin-top:10px;">25% 문턱 ' + won(P.thr) + ' 중 ' + pct(prog, 0) + (left > 0 ? ' · 문턱까지 ' + won(left) : ' · 문턱 초과') + '</p>' +
+      '<div class="bar-track" style="margin-top:6px;"><div class="bar-fill hl" style="width:' + prog + '%"></div></div>' +
+      '<p class="note" style="margin-top:10px;">현재 카드 공제액 ' + won(P.ded) + ' / 한도 ' + won(P.lim) + '</p>' +
+      '<div class="bar-track" style="margin-top:6px;"><div class="bar-fill" style="width:' + limitUsed + '%"></div></div>' +
       '</div>';
   }
 
@@ -661,59 +825,48 @@
     var headline, favored;
     if (gain < 1) {
       headline = '지금 추가 소비로는 공제 효과가 거의 없어요';
-      favored = '두 분 모두 25% 문턱 미달이거나 공제 한도가 이미 찬 상태입니다. 문턱에 더 가까운 배우자 카드로 신용카드 혜택(포인트·할인)을 챙기고, 한도가 찬 쪽은 공제 목적 소비를 줄이세요.';
+      favored = '두 분 모두 25% 문턱 미달이거나 공제 한도가 이미 찬 상태예요. 문턱에 더 가까운 배우자 카드로 신용카드 혜택(포인트·할인)을 챙기고, 한도가 찬 쪽은 공제 목적 소비를 줄이세요.';
     } else if (hx > 0 && wx > 0) {
-      favored = (hShare >= wShare ? '남편' : '아내') + ' 쪽에 더 많이, 나머지는 상대 배우자 카드로 나눠 쓰는 것이 최적입니다.';
-      headline = '남편 ' + pct(hShare, 0) + ' · 아내 ' + pct(wShare, 0) + ' 로 나눠 결제';
+      favored = (hShare >= wShare ? '남편' : '아내') + ' 쪽에 더 많이, 나머지는 상대 배우자 카드로 나눠 쓰는 것이 가장 유리해요.';
+      headline = '남편 ' + pct(hShare, 0) + ' · 아내 ' + pct(wShare, 0) + '로 나눠 결제하세요';
     } else if (hx > 0) {
-      favored = '남편 카드로 몰아주기가 가장 유리합니다.';
-      headline = '남편 카드로 100% 몰아주기';
+      favored = '남편 카드로 몰아주기가 가장 유리해요.';
+      headline = '남편 카드로 100% 몰아주세요';
     } else {
-      favored = '아내 카드로 몰아주기가 가장 유리합니다.';
-      headline = '아내 카드로 100% 몰아주기';
+      favored = '아내 카드로 몰아주기가 가장 유리해요.';
+      headline = '아내 카드로 100% 몰아주세요';
     }
 
     var scen = [
-      { n: '👑 최적 배분', v: best.saving, c: 'bg-indigo-500' },
-      { n: '남편 100%', v: allH.saving, c: 'bg-sky-400' },
-      { n: '아내 100%', v: allW.saving, c: 'bg-pink-400' },
-      { n: '반반 (50:50)', v: even.saving, c: 'bg-slate-400' }
+      { n: '최적 배분', v: best.saving, hl: true },
+      { n: '남편 100%', v: allH.saving },
+      { n: '아내 100%', v: allW.saving },
+      { n: '반반 (50:50)', v: even.saving }
     ];
     var maxV = Math.max.apply(null, scen.map(function (s) { return s.v; })) || 1;
-    var scenHtml = scen.map(function (s) {
-      return '<div class="mb-2"><div class="flex justify-between text-xs font-semibold text-slate-600"><span>' + s.n + '</span><span>' + won(s.v) + '</span></div>' +
-        '<div class="bar-track"><div class="bar-fill ' + s.c + '" style="width:' + (s.v / maxV * 100) + '%"></div></div></div>';
-    }).join('');
+    var scenHtml = scen.map(function (s) { return bar(s.n, s.v, maxV, s.hl); }).join('');
 
-    var hLine = hx > 0 ? ('남편: ' + won(hx) + ' → ' + mName(best.hm)) : '남편: 추가 결제 없음';
-    var wLine = wx > 0 ? ('아내: ' + won(wx) + ' → ' + mName(best.wm)) : '아내: 추가 결제 없음';
+    var hLine = hx > 0 ? (won(hx) + ' · ' + mName(best.hm)) : '추가 결제 없음';
+    var wLine = wx > 0 ? (won(wx) + ' · ' + mName(best.wm)) : '추가 결제 없음';
 
     var html =
-      '<div class="rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white p-5">' +
-        '<p class="text-xs opacity-80">추천 결제 전략</p>' +
-        '<p class="text-xl font-extrabold mt-1">' + headline + '</p>' +
-        '<p class="text-sm opacity-90 mt-2">' + favored + '</p>' +
-        '<div class="mt-3 rounded-xl bg-white/15 p-3 text-sm space-y-1"><p>👨 ' + hLine + '</p><p>👩 ' + wLine + '</p></div>' +
-        '<p class="text-xs opacity-80 mt-3">예상 추가 절세액 (지방소득세 포함)</p>' +
-        '<p class="text-3xl font-extrabold">' + won(gain) + '</p>' +
-        (vsEven > 1 ? '<p class="text-sm mt-1">반반 분산보다 <b>' + won(vsEven) + '</b> 더 절약</p>' : '') +
-      '</div>' +
-      '<div class="card"><p class="font-bold text-slate-800 mb-3">배분 방식별 예상 절세액</p>' + scenHtml + '</div>' +
-      '<div class="grid sm:grid-cols-2 gap-3">' + statusBlock('👨 남편 현재 상태', 'text-indigo-700', H) + statusBlock('👩 아내 현재 상태', 'text-pink-700', W) + '</div>' +
-      '<p class="text-xs text-slate-500">※ 과세표준은 총급여에서 근로소득공제·본인 기본공제 150만 원·4대보험 추정액·입력한 기타 공제를 뺀 간이 추정치입니다. 부양가족 인적공제를 받는 배우자 쪽 소득공제를 직접 입력하면 더 정확해집니다.</p>';
-
-    $('res1').innerHTML = html;
-    $('res1').classList.remove('hidden');
+      card('<p class="kpi">추천 결제 전략</p><p class="head">' + headline + '</p><p class="txt">' + favored + '</p>' +
+        '<div class="hr"></div><p class="kpi">예상 추가 절세액 (지방소득세 포함)</p><p class="big">' + won(gain) + '</p>' +
+        (vsEven > 1 ? '<p class="txt" style="margin-top:6px;">반반 분산보다 <b style="color:var(--ink)">' + won(vsEven) + '</b> 더 절약해요</p>' : '')) +
+      card('<p style="font-size:15px;font-weight:800;margin-bottom:4px;">배우자별 결제 배분</p>' + row('남편', hLine) + row('아내', wLine)) +
+      card('<p style="font-size:15px;font-weight:800;margin-bottom:14px;">배분 방식별 예상 절세액</p>' + scenHtml) +
+      card('<div style="display:grid;gap:22px;">' + statusBlock('남편 현재 상태', H) + statusBlock('아내 현재 상태', W) + '</div>') +
+      '<p class="note" style="padding:0 4px;">과세표준은 총급여에서 근로소득공제·본인 기본공제 150만 원·4대보험 추정액·입력한 기타 공제를 뺀 간이 추정치예요. 부양가족 공제 등을 직접 입력하면 더 정확해져요.</p>';
 
     lastText[1] =
-      '💳 2026 연말정산 맞벌이 카드 황금비율\n' +
+      '[2026 연말정산 맞벌이 카드 황금비율]\n' +
       '추천: ' + headline + '\n' +
-      '· ' + hLine + '\n· ' + wLine + '\n' +
+      '- 남편 ' + hLine + '\n- 아내 ' + wLine + '\n' +
       '예상 추가 절세액: ' + won(gain) + (vsEven > 1 ? ' (반반 대비 +' + won(vsEven) + ')' : '') + '\n' +
       '(남편 총급여 ' + won(hs) + ' / 아내 총급여 ' + won(ws) + ' / 남은 소비 ' + won(R) + ')\n' +
       '※ 2026년 기준 모의 계산, 참고용';
-    updateShareBar();
-    $('res1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    updateXLinks();
+    showRes(1, html);
   }
   $('t1_calc').addEventListener('click', calc1);
   $('t1_demo').addEventListener('click', function () {
@@ -752,91 +905,74 @@
     var rate = creditOn ? rentCreditRate(sal) : 0;
     var taxCredit = creditOn ? Math.min(M * 12, CFG.RENT_LIMIT) * rate : 0;
     var creditMsg = '';
-    if (creditOn && sal <= 0) creditMsg = '총급여를 입력해야 월세 세액공제가 반영됩니다.';
-    else if (creditOn && rate === 0) creditMsg = '총급여 8천만 원 초과라 월세 세액공제 대상이 아닙니다.';
+    if (creditOn && sal <= 0) creditMsg = '총급여를 입력해야 월세 세액공제가 반영돼요.';
+    else if (creditOn && rate === 0) creditMsg = '총급여 8천만 원 초과라 월세 세액공제 대상이 아니에요.';
 
     var jLoanInt = Lj * rl;
     var jOpp = Sj * rd;
-    var costJ = jLoanInt + jOpp;                   // 전세 연 비용
+    var costJ = jLoanInt + jOpp;
 
     var mRent = M * 12;
     var mLoanInt = Lm * rl;
     var mOpp = Sm * rd;
-    var costM = mRent + mLoanInt + mOpp - taxCredit; // 월세 연 비용(세액공제 차감)
+    var costM = mRent + mLoanInt + mOpp - taxCredit;
 
-    var d1 = costJ - costM;                        // +면 월세 유리
+    var d1 = costJ - costM;           // 양수면 월세 유리
     var d2 = d1 * 2;
-    var winner1 = d1 > 0 ? '월세' : (d1 < 0 ? '전세대출' : '동일');
+    var winner = d1 > 0 ? '월세' : (d1 < 0 ? '전세대출' : '동일');
 
-    // 손익분기 전세대출 금리
     var denom = Lj - Lm;
     var beRate = null, beMsg = '';
     if (denom > 0) {
       var numer = mRent - taxCredit + (Sm - Sj) * rd;
       beRate = numer / denom;
-      if (beRate <= 0) beMsg = '대출 금리가 0%여도 월세가 더 유리해요 (월세 부담이 작거나 세액공제 효과가 큼)';
-      else beMsg = '전세대출 금리가 ' + pct(beRate * 100, 2) + ' 이상이면 월세가 유리, 미만이면 전세대출이 유리';
+      if (beRate <= 0) beMsg = '대출 금리가 0%여도 월세가 더 유리해요.';
+      else beMsg = '전세대출 금리가 이 값 이상이면 월세가, 미만이면 전세대출이 유리해요.';
     } else {
-      beMsg = '전세 쪽 대출이 월세 쪽보다 크지 않아 금리와 관계없이 비교됩니다.';
+      beMsg = '전세 쪽 대출이 월세 쪽보다 크지 않아 금리와 관계없이 비교돼요.';
     }
 
-    var vals = [
-      { n: '1년 전세대출', v: costJ, c: 'bg-indigo-500' },
-      { n: '1년 월세', v: costM, c: 'bg-emerald-500' },
-      { n: '2년 전세대출', v: costJ * 2, c: 'bg-indigo-400' },
-      { n: '2년 월세', v: costM * 2, c: 'bg-emerald-400' }
-    ];
-    var maxV = Math.max.apply(null, vals.map(function (x) { return Math.max(x.v, 0); })) || 1;
-    var bars = vals.map(function (s) {
-      return '<div class="mb-3"><div class="flex justify-between text-xs font-semibold text-slate-600"><span>' + s.n + '</span><span>' + won(s.v) + '</span></div>' +
-        '<div class="bar-track"><div class="bar-fill ' + s.c + '" style="width:' + (Math.max(s.v, 0) / maxV * 100) + '%"></div></div></div>';
-    }).join('');
+    var maxV = Math.max(costJ * 2, costM * 2, 1);
+    var jHl = winner === '전세대출', mHl = winner === '월세';
+    var bars =
+      bar('1년 전세대출', costJ, maxV, jHl) + bar('1년 월세', costM, maxV, mHl) +
+      bar('2년 전세대출', costJ * 2, maxV, jHl) + bar('2년 월세', costM * 2, maxV, mHl);
 
-    var title = winner1 === '동일' ? '두 방식의 비용이 같아요' : ('1년 기준 ' + winner1 + '이(가) ' + won(Math.abs(d1)) + ' 더 이득');
-    var sub = winner1 === '동일' ? '' : ('2년 거주 시 ' + won(Math.abs(d2)) + ' 차이 (' + winner1 + ' 유리)');
-
-    // 손익분기 막대 (현재 금리 vs 손익분기 금리)
     var beBar = '';
     if (beRate !== null && beRate > 0) {
       var top = Math.max(rl, beRate) * 1.25;
       beBar =
-        '<div class="mt-2"><div class="relative bar-track" style="height:14px">' +
-        '<div class="bar-fill bg-indigo-300" style="width:' + (rl / top * 100) + '%"></div>' +
-        '<div class="absolute top-0 h-full w-1 bg-rose-500" style="left:' + (beRate / top * 100) + '%"></div></div>' +
-        '<div class="flex justify-between text-xs text-slate-500 mt-1"><span>내 금리 ' + pct(rl * 100, 2) + '</span><span class="text-rose-600 font-semibold">손익분기 ' + pct(beRate * 100, 2) + '</span></div></div>';
+        '<div style="margin-top:16px;"><div class="bar-track" style="height:12px;">' +
+        '<div class="bar-fill hl" style="width:' + (rl / top * 100) + '%"></div>' +
+        '<div style="position:absolute;top:0;bottom:0;width:3px;background:var(--ink);left:' + (beRate / top * 100) + '%"></div></div>' +
+        '<div style="display:flex;justify-content:space-between;" class="note"><span>내 금리 ' + pct(rl * 100, 2) + '</span><span style="color:var(--ink);font-weight:700;">손익분기 ' + pct(beRate * 100, 2) + '</span></div></div>';
     }
 
-    var html =
-      '<div class="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white p-5">' +
-        '<p class="text-xs opacity-80">비교 결과</p>' +
-        '<p class="text-xl font-extrabold mt-1">' + title + '</p>' +
-        (sub ? '<p class="text-sm opacity-90 mt-1">' + sub + '</p>' : '') +
-        '<div class="mt-3 rounded-xl bg-white/15 p-3 text-sm"><p class="font-bold">📍 손익분기 전세대출 금리</p><p class="mt-1">' + beMsg + '</p></div>' +
-      '</div>' +
-      '<div class="card"><p class="font-bold text-slate-800 mb-3">연간·2년 총비용 비교 (낮을수록 이득)</p>' + bars + beBar + '</div>' +
-      '<div class="card text-sm space-y-2">' +
-        '<p class="font-bold text-slate-800">1년 비용 상세</p>' +
-        '<div class="grid grid-cols-2 gap-3">' +
-          '<div class="rounded-xl bg-indigo-50 p-3"><p class="font-bold text-indigo-800">전세대출</p>' +
-          '<p>대출액 ' + won(Lj) + '</p><p>대출이자 ' + won(jLoanInt) + '</p><p>기회비용 ' + won(jOpp) + '</p><p class="font-bold mt-1">합계 ' + won(costJ) + '</p></div>' +
-          '<div class="rounded-xl bg-emerald-50 p-3"><p class="font-bold text-emerald-800">월세</p>' +
-          '<p>월세 총액 ' + won(mRent) + '</p><p>보증금 이자·기회비용 ' + won(mLoanInt + mOpp) + '</p><p>세액공제 -' + won(taxCredit) + '</p><p class="font-bold mt-1">합계 ' + won(costM) + '</p></div>' +
-        '</div>' +
-        (creditMsg ? '<p class="text-xs text-rose-600 font-semibold">' + creditMsg + '</p>' : '') +
-      '</div>' +
-      '<p class="text-xs text-slate-500">※ 보증료·중개수수료·이사비, 전세대출 이자 소득공제(조건 충족 시 별도 혜택), 금리·월세 변동은 반영하지 않았습니다. 2년 비용은 1년 비용의 2배로 단순 계산합니다.</p>';
+    var heroHead = winner === '동일' ? '두 방식의 비용이 같아요' : (winner + '가 더 유리해요');
+    var heroBig = winner === '동일' ? '' : '<p class="kpi" style="margin-top:14px;">1년 기준 절약액</p><p class="big">' + won(Math.abs(d1)) + '</p>' +
+      '<p class="txt" style="margin-top:6px;">2년 거주 시 <b style="color:var(--ink)">' + won(Math.abs(d2)) + '</b> 차이</p>';
 
-    $('res2').innerHTML = html;
-    $('res2').classList.remove('hidden');
+    var html =
+      card('<p class="kpi">비교 결과</p><p class="head">' + heroHead + '</p>' + heroBig) +
+      card('<p class="kpi">손익분기 전세대출 금리</p>' +
+        (beRate !== null && beRate > 0 ? '<p class="big big-ink">' + pct(beRate * 100, 2) + '</p>' : '') +
+        '<p class="txt">' + beMsg + '</p>' + beBar) +
+      card('<p style="font-size:15px;font-weight:800;margin-bottom:14px;">1년·2년 총비용 비교 (낮을수록 이득)</p>' + bars) +
+      card('<p style="font-size:15px;font-weight:800;margin-bottom:4px;">전세대출 1년 비용</p>' +
+        row('대출액', won(Lj)) + row('대출이자', won(jLoanInt)) + row('자금 기회비용', won(jOpp)) + row('합계', won(costJ), 'b')) +
+      card('<p style="font-size:15px;font-weight:800;margin-bottom:4px;">월세 1년 비용</p>' +
+        row('월세 총액', won(mRent)) + row('보증금 이자·기회비용', won(mLoanInt + mOpp)) + row('월세 세액공제', '-' + won(taxCredit)) + row('합계', won(costM), 'b') +
+        (creditMsg ? '<p class="warn" style="margin-top:8px;">' + creditMsg + '</p>' : '')) +
+      '<p class="note" style="padding:0 4px;">보증료·중개수수료·이사비, 전세대출 이자 소득공제, 금리·월세 변동은 반영하지 않았어요. 2년 비용은 1년 비용의 2배로 단순 계산해요.</p>';
 
     lastText[2] =
-      '🏠 2026 월세 vs 전세대출 손익분기 계산\n' +
-      '결론: ' + title + (sub ? ' / ' + sub : '') + '\n' +
-      '· 1년 전세대출 비용 ' + won(costJ) + '\n· 1년 월세 비용 ' + won(costM) + (taxCredit > 0 ? ' (월세 세액공제 ' + won(taxCredit) + ' 반영)' : '') + '\n' +
-      '· 손익분기 금리: ' + (beRate !== null && beRate > 0 ? pct(beRate * 100, 2) + ' (내 금리 ' + pct(rl * 100, 2) + ')' : beMsg) + '\n' +
+      '[2026 월세 vs 전세대출 손익분기 계산]\n' +
+      '결론: ' + heroHead + (winner === '동일' ? '' : ' (1년 ' + won(Math.abs(d1)) + ' / 2년 ' + won(Math.abs(d2)) + ' 차이)') + '\n' +
+      '- 1년 전세대출 비용 ' + won(costJ) + '\n- 1년 월세 비용 ' + won(costM) + (taxCredit > 0 ? ' (월세 세액공제 ' + won(taxCredit) + ' 반영)' : '') + '\n' +
+      '- 손익분기 금리: ' + (beRate !== null && beRate > 0 ? pct(beRate * 100, 2) + ' (내 금리 ' + pct(rl * 100, 2) + ')' : beMsg) + '\n' +
       '※ 2026년 기준 모의 계산, 참고용';
-    updateShareBar();
-    $('res2').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    updateXLinks();
+    showRes(2, html);
   }
   $('t2_calc').addEventListener('click', calc2);
   $('t2_demo').addEventListener('click', function () {
@@ -879,21 +1015,18 @@
     if (pay <= 0) { showErr('t3_err', '세전 월평균 급여를 입력해 주세요.'); return; }
     if (isNaN(age) || age < 15) { showErr('t3_err', '만 나이를 올바르게 입력해 주세요. (15세 이상)'); return; }
 
-    var days = Math.round((e - h) / 86400000) + 1;   // 마지막 근무일 포함
+    var days = Math.round((e - h) / 86400000) + 1;
     var years = days / 365;
-    var avgDaily = pay * 12 / 365;                  // 1일 평균임금(근사)
+    var avgDaily = pay * 12 / 365;
 
-    // 1) 퇴직금
     var sevOk = days >= 365;
     var severance = sevOk ? avgDaily * 30 * (days / 365) : 0;
 
-    // 2) 미사용 연차수당
     var hourly = pay / CFG.MONTHLY_HOURS;
     var ordDaily = hourly * 8;
     var leaveAmt = ordDaily * leave;
     var wageWarn = hourly < CFG.MIN_WAGE;
 
-    // 3) 실업급여
     var invol = $('t3_invol').checked;
     var uiOk = invol && days >= 180;
     var rawDaily = avgDaily * CFG.UI_RATE;
@@ -901,53 +1034,47 @@
     var uiDays = benefitDays(years, age);
     var ui = uiOk ? uiDaily * uiDays : 0;
     var uiNote;
-    if (!invol) uiNote = '자발적 퇴사로 설정되어 0원 (정당한 이직 사유가 인정되면 수급 가능)';
-    else if (days < 180) uiNote = '피보험 기간 180일 미만이라 수급 요건 미충족';
+    if (!invol) uiNote = '자발적 퇴사로 설정되어 0원이에요 (정당한 이직 사유가 인정되면 수급 가능)';
+    else if (days < 180) uiNote = '피보험 기간 180일 미만이라 수급 요건을 채우지 못해요';
     else uiNote = '1일 ' + won(uiDaily) + ' × ' + uiDays + '일' + (rawDaily >= CFG.UI_UPPER ? ' (상한액 적용)' : (rawDaily <= CFG.UI_LOWER ? ' (하한액 적용)' : ''));
 
     var total = severance + leaveAmt + ui;
 
-    var cards =
-      '<div class="rounded-xl bg-indigo-50 p-3"><p class="text-xs font-semibold text-indigo-700">① 예상 퇴직금</p><p class="text-lg font-extrabold text-indigo-900">' + won(severance) + '</p>' +
-      '<p class="text-xs text-slate-600 mt-1">' + (sevOk ? '1일 평균임금 ' + won(avgDaily) + ' × 30일 × ' + days + '일/365' : '재직 1년 미만이라 지급 대상이 아니에요') + '</p></div>' +
-      '<div class="rounded-xl bg-emerald-50 p-3"><p class="text-xs font-semibold text-emerald-700">② 예상 실업급여 (구직급여)</p><p class="text-lg font-extrabold text-emerald-900">' + won(ui) + '</p>' +
-      '<p class="text-xs text-slate-600 mt-1">' + uiNote + '</p></div>' +
-      '<div class="rounded-xl bg-amber-50 p-3"><p class="text-xs font-semibold text-amber-700">③ 미사용 연차수당</p><p class="text-lg font-extrabold text-amber-900">' + won(leaveAmt) + '</p>' +
-      '<p class="text-xs text-slate-600 mt-1">1일 통상임금 ' + won(ordDaily) + ' × ' + leave + '일</p></div>';
-
+    var shades = ['#3182F6', '#8DBBFA', '#CFE2FD'];
     var parts = [
-      { n: '퇴직금', v: severance, c: 'bg-indigo-500' },
-      { n: '실업급여', v: ui, c: 'bg-emerald-500' },
-      { n: '연차수당', v: leaveAmt, c: 'bg-amber-400' }
+      { n: '퇴직금', v: severance },
+      { n: '실업급여', v: ui },
+      { n: '연차수당', v: leaveAmt }
     ];
-    var stack = total > 0 ? ('<div class="flex h-4 w-full overflow-hidden rounded-full mt-3 bg-white/20">' +
-      parts.map(function (p) { return '<div class="' + p.c + '" style="width:' + (p.v / total * 100) + '%"></div>'; }).join('') + '</div>' +
-      '<div class="flex justify-between text-[11px] mt-1 opacity-90">' + parts.map(function (p) { return '<span>' + p.n + ' ' + Math.round(p.v / total * 100) + '%</span>'; }).join('') + '</div>') : '';
+    var seg = total > 0
+      ? '<div class="seg">' + parts.map(function (p, i) { return '<div style="width:' + (p.v / total * 100) + '%;background:' + shades[i] + '"></div>'; }).join('') + '</div>' +
+        '<div style="display:flex;justify-content:space-between;margin-top:6px;" class="note">' + parts.map(function (p) { return '<span>' + p.n + ' ' + Math.round(p.v / total * 100) + '%</span>'; }).join('') + '</div>'
+      : '';
 
     var warns = [];
     if (wageWarn) warns.push('입력한 월급 기준 시급(' + won(hourly) + ')이 2026 최저임금 ' + won(CFG.MIN_WAGE) + '보다 낮아요. 최저임금 위반 여부를 확인하세요.');
     if (uiOk && age >= 65) warns.push('만 65세 이후 신규 고용된 경우 실업급여 대상이 아닐 수 있어요.');
-    var warnHtml = warns.length ? '<div class="rounded-xl bg-rose-50 text-rose-700 text-xs font-semibold p-3">' + warns.join('<br>') + '</div>' : '';
 
     var html =
-      '<div class="rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 text-white p-5">' +
-        '<p class="text-xs opacity-80">퇴사 후 총 수령 예상액 (세전)</p>' +
-        '<p class="text-3xl font-extrabold mt-1">' + won(total) + '</p>' +
-        '<p class="text-sm opacity-90 mt-1">재직 ' + days.toLocaleString('ko-KR') + '일 (' + ymText(days) + ') · 퇴직금+실업급여+연차수당</p>' + stack +
-      '</div>' +
-      '<div class="card space-y-3">' + cards + '</div>' + warnHtml +
-      '<p class="text-xs text-slate-500">※ 평균임금은 월평균 급여×12÷365로 근사했습니다. 상여금·연차수당이 평균임금에 포함되면 퇴직금이 늘 수 있고, 퇴직소득세·소득세·4대보험 공제 전 금액입니다. 실업급여는 수급 신청 후 대기기간·구직활동 인정 여부에 따라 달라지며, 반복수급 시 감액·대기기간 연장이 적용될 수 있습니다.</p>';
-
-    $('res3').innerHTML = html;
-    $('res3').classList.remove('hidden');
+      card('<p class="kpi">퇴사 후 총 수령 예상액 (세전)</p><p class="big">' + won(total) + '</p>' +
+        '<p class="txt" style="margin-top:6px;">재직 ' + days.toLocaleString('ko-KR') + '일 (' + ymText(days) + ') · 퇴직금 + 실업급여 + 연차수당</p>' + seg) +
+      card(
+        '<div class="row" style="display:block;"><div style="display:flex;justify-content:space-between;"><span class="k">퇴직금</span><span class="v">' + won(severance) + '</span></div>' +
+        '<p class="note" style="margin-top:4px;">' + (sevOk ? '1일 평균임금 ' + won(avgDaily) + ' × 30일 × ' + days + '일 ÷ 365' : '재직 1년 미만이라 지급 대상이 아니에요') + '</p></div>' +
+        '<div class="row" style="display:block;"><div style="display:flex;justify-content:space-between;"><span class="k">실업급여(구직급여)</span><span class="v">' + won(ui) + '</span></div>' +
+        '<p class="note" style="margin-top:4px;">' + uiNote + '</p></div>' +
+        '<div class="row" style="display:block;"><div style="display:flex;justify-content:space-between;"><span class="k">미사용 연차수당</span><span class="v">' + won(leaveAmt) + '</span></div>' +
+        '<p class="note" style="margin-top:4px;">1일 통상임금 ' + won(ordDaily) + ' × ' + leave + '일</p></div>') +
+      (warns.length ? card('<p class="warn">' + warns.join('<br>') + '</p>') : '') +
+      '<p class="note" style="padding:0 4px;">평균임금은 월평균 급여×12÷365로 근사했어요. 상여금·연차수당이 평균임금에 포함되면 퇴직금이 늘 수 있고, 퇴직소득세·소득세·4대보험 공제 전 금액이에요. 실업급여는 수급 신청 후 대기기간·구직활동 인정 여부에 따라 달라지며, 반복수급 시 감액·대기기간 연장이 적용될 수 있어요.</p>';
 
     lastText[3] =
-      '🧾 2026 퇴사 시 총 수령 예상액\n' +
+      '[2026 퇴사 시 총 수령 예상액]\n' +
       '합계 ' + won(total) + '\n' +
-      '· 퇴직금 ' + won(severance) + '\n· 실업급여 ' + won(ui) + (uiOk ? ' (' + uiDays + '일)' : '') + '\n· 미사용 연차수당 ' + won(leaveAmt) + '\n' +
+      '- 퇴직금 ' + won(severance) + '\n- 실업급여 ' + won(ui) + (uiOk ? ' (' + uiDays + '일)' : '') + '\n- 미사용 연차수당 ' + won(leaveAmt) + '\n' +
       '(재직 ' + ymText(days) + ', 월 ' + won(pay) + ')\n※ 2026년 기준 모의 계산, 참고용';
-    updateShareBar();
-    $('res3').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    updateXLinks();
+    showRes(3, html);
   }
   $('t3_calc').addEventListener('click', calc3);
   $('t3_demo').addEventListener('click', function () {
@@ -962,6 +1089,59 @@
   var m = /^#tab([123])$/.exec(location.hash || '');
   switchTab(m ? Number(m[1]) : 1);
   window.scrollTo(0, 0);
+})();
+</script>
+<script>
+(function() {
+  // 1. 내 쿠팡 파트너스 단축 링크 입력
+  const COUPANG_LINK = "https://link.coupang.com/a/i1qZBoIcOy";
+
+  // 2. 2027년 1월 1일 자동 연도 및 기준 전환
+  const YEAR_RULES = {
+    2026: { minWage: "10,320", uiMax: "68,100", uiMin: "66,048" },
+    2027: { minWage: "10,650", uiMax: "68,100", uiMin: "68,160" }
+  };
+  const currentYear = new Date().getFullYear();
+  const rule = YEAR_RULES[currentYear] || YEAR_RULES[2026];
+
+  if (currentYear !== 2026) {
+    document.title = document.title.replace(/2026/g, currentYear);
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue.includes("2026") || node.nodeValue.includes("10,320")) {
+        node.nodeValue = node.nodeValue
+          .replace(/2026/g, currentYear)
+          .replace(/10,320/g, rule.minWage)
+          .replace(/68,100/g, rule.uiMax)
+          .replace(/66,048/g, rule.uiMin);
+      }
+    }
+  }
+
+  // 3. 기존 하단 쿠팡 링크 연결 + 계산기 바로 아래 명당자리에 눈에 띄는 배너 자동 삽입
+  document.querySelectorAll("a").forEach(function(a) {
+    if (a.textContent.includes("쿠팡")) {
+      a.href = COUPANG_LINK;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    }
+  });
+
+  const targetSection = document.querySelector("main section:nth-of-type(4)") || document.querySelector("main");
+  if (targetSection && !document.getElementById("custom-coupang-banner")) {
+    const banner = document.createElement("div");
+    banner.id = "custom-coupang-banner";
+    banner.style.cssText = "margin:20px 0; padding:20px; background:linear-gradient(135deg,#ffffff 0%,#f0f6ff 100%); border:1.5px solid #3182f6; border-radius:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; box-shadow:0 4px 12px rgba(49,130,246,0.08);";
+    banner.innerHTML =
+      '<div style="flex:1; min-width:220px;">' +
+        '<span style="display:inline-block; font-size:11px; font-weight:700; color:#3182f6; background:#e8f3ff; padding:3px 8px; border-radius:6px; margin-bottom:6px;">오늘의 생활비 절약 특가</span>' +
+        '<div style="font-size:16px; font-weight:800; color:#191f28; margin-bottom:4px;">직장인·자취생 필수 꿀템 로켓배송 특가 모음</div>' +
+        '<div style="font-size:11px; color:#8b95a1;">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</div>' +
+      '</div>' +
+      '<a href="' + COUPANG_LINK + '" target="_blank" rel="noopener noreferrer" style="background:#3182f6; color:#ffffff; text-decoration:none; font-size:14px; font-weight:700; padding:12px 20px; border-radius:12px; white-space:nowrap;">쿠팡 특가 바로보기 →</a>';
+    targetSection.parentNode.insertBefore(banner, targetSection.nextSibling);
+  }
 })();
 </script>
 </body>
