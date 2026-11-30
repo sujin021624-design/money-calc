@@ -3,189 +3,425 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 연말정산 맞벌이 카드 몰아주기 계산기 | 전월세·퇴직금·실업급여</title>
-  <meta name="description" content="2026년 세법 기준 맞벌이 부부 신용카드·체크카드 소득공제 황금비율 계산기. 월세 vs 전세 손익분기, 퇴직금 및 실업급여 실수령액까지 회원가입 없이 무료로 계산해 보세요." />
+  <title>2026 연말정산 맞벌이 카드 몰아주기 황금비율 계산기 | 전월세·퇴직금·실업급여</title>
+  <meta name="description" content="2026년 세법 기준 맞벌이 부부 신용카드·체크카드 소득공제 황금비율 계산기. 월세 vs 전세 손익분기, 퇴직금 및 실업급여 실수령액까지 회원가입 없이 바로 계산해 보세요." />
   <meta name="keywords" content="2026 연말정산 계산기, 맞벌이 카드 몰아주기, 신용카드 소득공제 계산기, 월세 전세 비교 계산기, 퇴직금 계산기, 2026 실업급여 계산기" />
   <link rel="canonical" href="https://pages.dev" />
 
-  <!-- 오픈그래프 (카톡/SNS 공유 미리보기) -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="2026 직장인 머니 계산기 (연말정산 카드·전월세·퇴직금)" />
-  <meta property="og:description" content="남은 기간 누구 카드로 결제해야 세금이 가장 많이 줄어들까? 10초 만에 확인하세요." />
+  <meta property="og:title" content="2026 직장인·맞벌이·자취생 필수 머니 계산기" />
+  <meta property="og:description" content="연말정산 카드 몰아주기 황금비율, 월세 vs 전세, 퇴직 후 수령액까지 가입 없이 바로 계산해 보세요." />
   <meta property="og:url" content="https://pages.dev" />
-
-  <!-- 구글 애드센스 승인 후 발급받은 script 태그를 이 아래에 붙여넣으세요 -->
 
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f3f5f8;
       --card: #ffffff;
       --text: #191f28;
       --sub: #6b7684;
       --border: #e5e8eb;
       --primary: #1b64da;
       --primary-light: #e8f3ff;
-      --accent: #0f172a;
     }
-    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
-    .container { max-width: 640px; margin: 0 auto; padding: 24px 16px 60px; }
-
-    header { margin-bottom: 20px; }
-    .badge { display: inline-block; font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-light); padding: 4px 10px; border-radius: 6px; margin-bottom: 8px; }
-    h1 { font-size: 24px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.5px; }
-    .subtitle { font-size: 14px; color: var(--sub); margin: 0; }
-
-    /* 탭 메뉴 */
-    .tabs { display: flex; background: #e9ecef; padding: 4px; border-radius: 12px; margin-bottom: 20px; }
-    .tab-btn { flex: 1; border: none; background: transparent; padding: 10px 8px; font-size: 14px; font-weight: 600; color: var(--sub); border-radius: 9px; cursor: pointer; transition: 0.15s; }
-    .tab-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-
-    /* 메인 카드 */
-    .box { background: var(--card); border-radius: 16px; padding: 22px 20px; box-shadow: 0 1px 4px rgba(0,0,0,0.04); margin-bottom: 16px; border: 1px solid var(--border); }
-    .box-title { font-size: 17px; font-weight: 700; margin: 0 0 4px; }
-    .box-desc { font-size: 13px; color: var(--sub); margin: 0 0 18px; }
-
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
-    @media (max-width: 480px) { .grid-2 { grid-template-columns: 1fr; } }
-
-    .field label { display: block; font-size: 13px; font-weight: 600; color: #333d4b; margin-bottom: 6px; }
-    .input-wrap { position: relative; display: flex; align-items: center; }
-    .input-wrap input, .input-wrap select {
-      width: 100%; padding: 11px 34px 11px 12px; font-size: 15px; font-weight: 600;
-      border: 1px solid var(--border); border-radius: 10px; background: #fff; color: var(--text);
-      outline: none; transition: border-color 0.15s;
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
     }
-    .input-wrap input:focus, .input-wrap select:focus { border-color: var(--primary); }
-    .unit { position: absolute; right: 12px; font-size: 13px; color: var(--sub); pointer-events: none; }
-
-    .section-divider { font-size: 13px; font-weight: 700; color: #4e5968; margin: 18px 0 10px; padding-top: 14px; border-top: 1px dashed var(--border); }
-
-    .btn-row { display: flex; gap: 8px; margin-top: 18px; }
-    .btn-calc { flex: 2; padding: 13px; background: var(--primary); color: #fff; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; }
-    .btn-calc:hover { background: #1652b5; }
-    .btn-sample { flex: 1; padding: 13px; background: #f2f4f6; color: #4e5968; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; }
-
-    /* 결과 영역 */
-    .result-area { display: none; margin-top: 18px; padding: 18px; background: #f8fafc; border-radius: 12px; border: 1px solid #dbeafe; }
-    .result-headline { font-size: 16px; font-weight: 800; color: var(--primary); margin: 0 0 8px; }
-    .result-body { font-size: 14px; color: #333d4b; margin: 0; line-height: 1.6; }
-    .result-highlight { display: inline-block; background: #fff; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border); width: 100%; margin-top: 10px; font-size: 13px; }
-
-    /* 맥락형 제휴 배너 (계산기 탭에 맞춰 자동 변경) */
-    .context-ad {
-      display: flex; justify-content: space-between; align-items: center; gap: 14px;
-      background: #fff; border: 1px solid #d0e2ff; border-radius: 14px; padding: 16px 18px; margin-bottom: 16px;
-      text-decoration: none; color: inherit; transition: transform 0.1s;
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    .context-ad:hover { transform: translateY(-1px); border-color: var(--primary); }
-    .ad-tag { font-size: 11px; font-weight: 700; color: var(--primary); margin-bottom: 3px; }
-    .ad-title { font-size: 14px; font-weight: 700; color: var(--text); margin: 0 0 2px; }
-    .ad-sub { font-size: 12px; color: var(--sub); margin: 0; }
-    .ad-cta { white-space: nowrap; background: var(--primary-light); color: var(--primary); font-size: 12px; font-weight: 700; padding: 8px 12px; border-radius: 8px; }
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 28px 16px 64px;
+    }
 
-    /* FAQ (애드센스 승인용 텍스트 보강 - 기본 펼침) */
-    .faq-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
-    .faq-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .faq-q { font-size: 14px; font-weight: 700; color: var(--text); margin: 0 0 6px; }
-    .faq-a { font-size: 13px; color: #4e5968; margin: 0; line-height: 1.6; }
+    /* 헤더 */
+    header {
+      margin-bottom: 22px;
+    }
+    .top-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    h1 {
+      font-size: 25px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      letter-spacing: -0.6px;
+      line-height: 1.3;
+    }
+    .subtitle {
+      font-size: 14px;
+      color: var(--sub);
+      margin: 0;
+    }
 
-    footer { font-size: 12px; color: #8b95a1; line-height: 1.6; margin-top: 24px; }
-    .footer-links { margin-top: 12px; text-align: center; }
-    .footer-links button { background: none; border: none; color: #6b7684; text-decoration: underline; font-size: 12px; cursor: pointer; }
+    /* 탭 내비게이션 */
+    .tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+      background: transparent;
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 12px 4px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--sub);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.15s;
+    }
+    .tab-btn.active {
+      color: var(--text);
+      font-weight: 800;
+    }
+    .tab-btn.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2.5px;
+      background: var(--text);
+    }
 
-    .tab-panel { display: none; }
-    .tab-panel.active { display: block; }
+    /* 카드 박스 */
+    .box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+    }
+    .box-title {
+      font-size: 19px;
+      font-weight: 800;
+      margin: 0 0 6px;
+      letter-spacing: -0.4px;
+      line-height: 1.35;
+    }
+    .box-desc {
+      font-size: 13px;
+      color: var(--sub);
+      margin: 0 0 20px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 480px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4e5968;
+      margin-bottom: 6px;
+    }
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .input-wrap input,
+    .input-wrap select {
+      width: 100%;
+      padding: 12px 34px 12px 12px;
+      font-size: 15px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    .input-wrap input:focus,
+    .input-wrap select:focus {
+      border-color: var(--primary);
+    }
+    .unit {
+      position: absolute;
+      right: 12px;
+      font-size: 13px;
+      color: var(--sub);
+      pointer-events: none;
+    }
+
+    .group-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #333d4b;
+      margin: 20px 0 10px;
+    }
+
+    /* 고급 설정 토글 */
+    .adv-toggle {
+      background: none;
+      border: none;
+      padding: 6px 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: #4e5968;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .adv-panel {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    /* 버튼 영역 */
+    .btn-calc {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 18px;
+      transition: background 0.15s;
+    }
+    .btn-calc:hover {
+      background: #1652b5;
+    }
+    .btn-sample {
+      width: 100%;
+      padding: 12px;
+      background: #f2f4f6;
+      color: #4e5968;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .btn-sample:hover {
+      background: #e5e8eb;
+    }
+
+    /* 계산 결과 영역 */
+    .result-area {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      background: #f4f8ff;
+      border-radius: 12px;
+      border: 1px solid #cce0ff;
+    }
+    .result-headline {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 0 0 10px;
+    }
+    .result-body {
+      font-size: 14px;
+      color: #333d4b;
+      margin: 0;
+      line-height: 1.65;
+    }
+    .result-highlight {
+      margin-top: 12px;
+      padding: 12px;
+      background: #fff;
+      border-radius: 8px;
+      border: 1px solid #dbeafe;
+      font-size: 13px;
+      color: #333d4b;
+    }
+
+    /* FAQ 아코디언 */
+    .section-heading {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 26px 0 12px;
+      color: var(--text);
+    }
+    .faq-box {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 4px 20px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+    .faq-btn {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 16px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      gap: 12px;
+    }
+    .faq-icon {
+      font-size: 18px;
+      color: #8b95a1;
+      font-weight: 400;
+      flex-shrink: 0;
+    }
+    .faq-content {
+      display: none;
+      padding: 0 0 16px;
+      font-size: 13px;
+      color: #4e5968;
+      line-height: 1.65;
+    }
+    .faq-item.open .faq-content {
+      display: block;
+    }
+
+    /* 맥락형 제휴 배너 */
+    .ad-card {
+      background: #eef5ff;
+      border: 1px solid #d0e2ff;
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .ad-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+    .ad-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0 0 4px;
+    }
+    .ad-notice {
+      font-size: 11px;
+      color: var(--sub);
+      margin: 0;
+      line-height: 1.4;
+    }
+    .ad-btn {
+      white-space: nowrap;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 14px;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+
+    /* 면책 조항 및 푸터 */
+    .disclaimer {
+      font-size: 12px;
+      color: #8b95a1;
+      line-height: 1.65;
+      padding: 4px 2px;
+    }
+    .disclaimer strong {
+      display: block;
+      color: #6b7684;
+      margin-bottom: 4px;
+    }
+    .footer-links {
+      margin-top: 18px;
+      text-align: center;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: #6b7684;
+      text-decoration: underline;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+    .tab-panel.active {
+      display: block;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <span class="badge">2026 세법·고용보험 기준</span>
-      <h1>직장인·맞벌이 필수 머니 계산기</h1>
-      <p class="subtitle">연말정산 카드 황금비율, 전월세 비교, 퇴직금·실업급여까지 별도 가입 없이 바로 계산합니다.</p>
+      <div class="top-label">2026 머니 계산기</div>
+      <h1>직장인·맞벌이·자취생<br>필수 머니 계산기</h1>
+      <p class="subtitle">연말정산, 월세·전세, 퇴사 후 수령액까지 가입 없이 바로 계산해 보세요.</p>
     </header>
 
     <div class="tabs">
-      <button class="tab-btn active" onclick="switchTab('card', this)">카드 황금비율</button>
-      <button class="tab-btn" onclick="switchTab('house', this)">월세 vs 전세</button>
-      <button class="tab-btn" onclick="switchTab('retire', this)">퇴직금·실업급여</button>
+      <button type="button" class="tab-btn active" onclick="switchTab('card', this)">카드 황금비율</button>
+      <button type="button" class="tab-btn" onclick="switchTab('house', this)">월세 vs 전세</button>
+      <button type="button" class="tab-btn" onclick="switchTab('retire', this)">퇴직금·실업급여</button>
     </div>
 
-    <!-- 1. 맞벌이 카드 몰아주기 계산기 -->
+    <!-- 1. 카드 황금비율 탭 -->
     <div id="panel-card" class="tab-panel active">
       <div class="box">
-        <h2 class="box-title">2026 연말정산 맞벌이 카드 몰아주기 계산기</h2>
-        <p class="box-desc">남은 기간 소비액을 누구 카드로 결제해야 소득공제 환급액이 커지는지 계산합니다.</p>
+        <h2 class="box-title">2026 연말정산 맞벌이<br>카드 몰아주기 황금비율 계산기</h2>
+        <p class="box-desc">연말까지 남은 소비를 누구 카드로 결제해야 세금이 가장 많이 줄어드는지 계산해요.</p>
 
         <div class="grid-2">
           <div class="field">
-            <label>남편 총급여 (세전 연봉)</label>
-            <div class="input-wrap"><input type="text" id="hSalary" placeholder="50,000,000" oninput="formatNum(this)"><span class="unit">원</span></div>
-          </div>
-          <div class="field">
-            <label>아내 총급여 (세전 연봉)</label>
-            <div class="input-wrap"><input type="text" id="wSalary" placeholder="40,000,000" oninput="formatNum(this)"><span class="unit">원</span></div>
-          </div>
-        </div>
-
-        <div class="section-divider">남편 올해 누적 사용액</div>
-        <div class="grid-2">
-          <div class="field">
-            <label>신용카드</label>
-            <div class="input-wrap"><input type="text" id="hCredit" placeholder="0" oninput="formatNum(this)"><span class="unit">원</span></div>
-          </div>
-          <div class="field">
-            <label>체크카드·현금영수증</label>
-            <div class="input-wrap"><input type="text" id="hDebit" placeholder="0" oninput="formatNum(this)"><span class="unit">원</span></div>
-          </div>
-        </div>
-
-        <div class="section-divider">아내 올해 누적 사용액</div>
-        <div class="grid-2">
-          <div class="field">
-            <label>신용카드</label>
-            <div class="input-wrap"><input type="text" id="wCredit" placeholder="0" oninput="formatNum(this)"><span class="unit">원</span></div>
-          </div>
-          <div class="field">
-            <label>체크카드·현금영수증</label>
-            <div class="input-wrap"><input type="text" id="wDebit" placeholder="0" oninput="formatNum(this)"><span class="unit">원</span></div>
-          </div>
-        </div>
-
-        <div class="section-divider">연말까지 추가 계획</div>
-        <div class="grid-2">
-          <div class="field">
-            <label>연말까지 남은 소비 예정액</label>
-            <div class="input-wrap"><input type="text" id="planSpend" placeholder="3,000,000" oninput="formatNum(this)"><span class="unit">원</span></div>
-          </div>
-          <div class="field">
-            <label>결제수단 우선순위</label>
+            <label for="hSalary">남편 총급여</label>
             <div class="input-wrap">
-              <select id="payMethod">
-                <option value="auto">자동 최적 선택 (추천)</option>
-                <option value="debit">체크카드·현금영수증 위주 (30%)</option>
-                <option value="credit">신용카드 위주 (15%)</option>
-              </select>
+              <input type="text" id="hSalary" placeholder="50,000,000" oninput="formatNum(this)" />
+              <span class="unit">원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="wSalary">아내 총급여</label>
+            <div class="input-wrap">
+              <input type="text" id="wSalary" placeholder="40,000,000" oninput="formatNum(this)" />
+              <span class="unit">원</span>
             </div>
           </div>
         </div>
 
-        <div class="btn-row">
-          <button class="btn-sample" onclick="fillSampleCard()">예시 값 입력</button>
-          <button class="btn-calc" onclick="calcCard()">황금비율 계산하기</button>
-        </div>
-
-        <div id="res-card" class="result-area"></div>
-      </div>
-    </div>
-
-    <!-- 2. 월세 vs 전세 계산기 -->
-    <div id="panel-house" class="tab-panel">
-      <div class="box">
-        <h2 class="box-title">월세 vs 전세대출 손익분기 계산기</h2>
-        <p class="box-desc">보증금 기회비용과 대출이자, 월세 세액공제까지 반영해 실제 주거비를 비교합니다.</p>
-
-        <div class="grid-2">
-          <div class="field">
-            <label>전세 보증금</label>
